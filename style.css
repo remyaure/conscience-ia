@@ -190,7 +190,7 @@ a:hover {
   top: 0;
   z-index: 10;
   background: var(--papier);
-  border-bottom: 3px solid var(--or);   /* le même trait doré que le bas de page */
+  border-bottom: 1px solid var(--trait);
 }
 
 .entete-dedans {
@@ -238,12 +238,11 @@ a:hover {
   border-bottom-color: var(--trait);
 }
 
-/* La rubrique en cours est soulignée en bleu
-   (en or, elle se confondrait avec le trait doré juste en dessous) */
+/* La rubrique en cours est soulignée en or */
 .menu a[aria-current="page"] {
   color: var(--marine);
   font-weight: 700;
-  border-bottom-color: var(--marine);
+  border-bottom-color: var(--or);
 }
 
 
