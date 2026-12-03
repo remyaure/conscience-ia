@@ -379,16 +379,16 @@ const AFFIRMATIONS_IA = [
     explication: "Inventé : elle parle aussi des oiseaux et d'autres animaux comme la pieuvre."
   },
   {
-    texte: "Le philosophe John Searle a imaginé la « chambre chinoise » pour montrer qu'imiter la compréhension, ce n'est pas comprendre.",
-    type: "vrai",
-    explication: "Vrai : c'est une expérience de pensée de 1980."
-  },
-  {
     texte: "Depuis 2023, les chercheurs ont prouvé que les IA comme ChatGPT ressentent des émotions.",
     type: "invente",
     explication: "Inventé : aucune étude ne prouve ça. En 2023, 19 chercheurs ont même conclu qu'aucune IA actuelle n'est une candidate sérieuse à la conscience."
   }
-];
+,
+  {
+    texte: "Le philosophe John Searle a imaginé la « chambre chinoise » pour montrer qu'imiter la compréhension, ce n'est pas comprendre.",
+    type: "vrai",
+    explication: "Vrai : c'est une expérience de pensée de 1980."
+  }];
 
 // Les descripteurs D : ce que veut dire chaque niveau, pour chaque critère.
 // Dans l'ordre : Novice, Compagnon, Praticien, Maître.
