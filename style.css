@@ -926,6 +926,47 @@ legend {
   background: var(--or-voile);
 }
 
+/* « En savoir plus » : les détails restent là, mais repliés.
+   Un visiteur pressé lit l'essentiel ; celui qui veut creuser ouvre. */
+.en-savoir-plus {
+  margin: var(--espace-2) 0;
+  border-top: 1px solid var(--trait);
+  border-bottom: 1px solid var(--trait);
+}
+
+.en-savoir-plus summary {
+  cursor: pointer;
+  padding: 0.75rem 0;
+  font-weight: 700;
+  color: var(--marine);
+  list-style: none;
+}
+
+.en-savoir-plus summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Le petit signe + devient − quand c'est ouvert */
+.en-savoir-plus summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.25rem;
+  color: var(--or-texte);
+}
+
+.en-savoir-plus[open] summary::before {
+  content: "−";
+}
+
+.en-savoir-plus summary:hover {
+  color: var(--marine-fonce);
+  text-decoration: underline;
+}
+
+.en-savoir-plus > :last-child {
+  margin-bottom: var(--espace-2);
+}
+
 .liste-pas {
   list-style: none;
   padding: 0;
