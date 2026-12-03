@@ -1,6 +1,6 @@
 # Conscience & IA : la branche Conscience de la Boussole 7C
 
-**Le site en ligne : https://remyaure57-ctrl.github.io/conscience-ia/**
+**Le site en ligne : https://remyaure.github.io/conscience-ia/**
 
 Équipe SIMS : Clément Simonin, Benoît Maillot, Remy Aure. SAé « Explore ta singularité », L2 Informatique, Université de La Réunion, 2026-2027.
 
