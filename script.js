@@ -513,38 +513,38 @@ const REGISTRES = [
 const QUESTIONS_MORALE = [
   {
     question: "Une IA écrit un faux article qui salit la réputation de quelqu'un. Qui est responsable ?",
-    choix: ["L'IA, puisque c'est elle qui l'a écrit", "Les humains qui l'ont conçue, utilisée ou publiée", "Personne : c'est une machine"],
-    bonne: 1,
+    choix: ["Les humains qui l'ont conçue, utilisée ou publiée", "L'IA, puisque c'est elle qui l'a écrit", "Personne : c'est une machine"],
+    bonne: 0,
     explication: "Une IA n'a ni intention ni valeurs. La responsabilité reste du côté des humains : ceux qui l'ont fabriquée, celui qui s'en est servi, celui qui a publié."
   },
   {
     question: "Une IA refuse d'écrire un message haineux. Est-ce qu'elle a une conscience morale ?",
-    choix: ["Oui, elle sait ce qui est bien", "Non, elle suit des règles fixées par ceux qui l'ont créée", "Oui, mais seulement sur ce sujet"],
-    bonne: 1,
+    choix: ["Oui, elle sait ce qui est bien", "Oui, mais seulement sur ce sujet", "Non, elle suit des règles fixées par ceux qui l'ont créée"],
+    bonne: 2,
     explication: "Elle applique des consignes qu'on lui a données. Respecter une règle, ce n'est pas encore choisir selon ses valeurs."
   },
   {
-    question: "Ton binôme rend un code écrit par une IA en disant qu'il l'a fait seul. Quel est le vrai problème ?",
-    choix: ["Le code risque d'avoir des bugs", "Il fait passer pour son travail quelque chose qui ne l'est pas", "Il aurait dû choisir une meilleure IA"],
-    bonne: 1,
-    explication: "Le souci n'est pas technique : il ment sur ce qu'il a fait. C'est une question d'honnêteté, pas de code."
+    question: "Ton binôme veut rendre un rapport écrit à 80 % par une IA, sans le dire. Le règlement du module n'en parle pas. Quelle réponse montre le plus de conscience morale ?",
+    choix: ["« Le règlement ne l'interdit pas, donc c'est bon. »", "« Tout le monde fait pareil. »", "« On reformule pour que ça ne se voie pas. »", "« On le dit au prof : être honnête compte, même sans règle écrite. »"],
+    bonne: 3,
+    explication: "La première réponse s'appuie sur une règle, la deuxième sur ce que font les autres. Seule la dernière s'appuie sur un principe : l'honnêteté. Quand aucune règle ne dit quoi faire, c'est le principe qui tranche."
   },
   {
-    question: "Une IA te conseille une orientation après ta licence. Que fais-tu de ce conseil ?",
-    choix: ["Je le suis : elle a plus de données que moi", "Je m'en sers comme d'un avis parmi d'autres, et je décide", "Je l'ignore : une IA ne sert à rien pour ça"],
+    question: "Tu hésites entre deux parcours. Une IA te fait un tableau comparatif détaillé. Quelle attitude est la plus consciente ?",
+    choix: ["Prendre l'option la mieux notée par l'IA, tout de suite", "Prendre quelques jours pour confronter le tableau à ce que tu ressens et à tes valeurs, puis décider", "Demander à l'IA de choisir à ta place", "Laisser la question de côté et ne plus y penser"],
     bonne: 1,
-    explication: "L'IA peut te donner des idées, mais c'est ta vie. La décision reste la tienne, avec tes valeurs."
+    explication: "Le tableau t'aide à y voir clair, mais il ne sait pas ce qui compte pour toi. Choisir tout de suite ou laisser l'IA choisir, c'est fuir l'hésitation. Ne plus y penser, c'est fuir tout court. Rester un peu dans le doute pour bien décider, c'est ça, être conscient."
   },
   {
     question: "Quatre marches : données, informations, connaissances, sagesse. Laquelle reste hors de portée de l'IA ?",
-    choix: ["Les informations", "Les connaissances", "La sagesse : agir selon des valeurs"],
-    bonne: 2,
+    choix: ["La sagesse : agir selon des valeurs", "Les informations", "Les connaissances"],
+    bonne: 0,
     explication: "Une IA traite très bien les trois premières marches. La sagesse, choisir ce qui est juste, reste la tienne."
   },
   {
     question: "« Science sans conscience n'est que ruine de l'âme. » Appliqué à l'IA, ça veut dire quoi ?",
-    choix: ["Qu'il faudrait arrêter la recherche en IA", "Qu'une technique puissante, sans réflexion morale, peut faire du mal", "Que les IA ont une âme"],
-    bonne: 1,
+    choix: ["Qu'il faudrait arrêter la recherche en IA", "Que les IA ont une âme", "Qu'une technique puissante, sans réflexion morale, peut faire du mal"],
+    bonne: 2,
     explication: "Rabelais l'écrit en 1532, dans Pantagruel. Plus un outil est puissant, plus il faut réfléchir à ce qu'on en fait."
   }
 ];
