@@ -1352,7 +1352,7 @@ function afficherListeExercices() {
     const fait = (etat.exercices[exercice.id] !== undefined);
 
     const carte = document.createElement("li");
-    carte.className = "carte-exercice";
+    carte.className = "carte-exercice " + classeCritere(exercice.critere);
 
     // En haut : le numéro et l'état (fait ou à faire)
     const haut = document.createElement("div");
@@ -1422,6 +1422,12 @@ function afficherListeEchauffements() {
 }
 
 // Les descripteurs D : comment les points deviennent un niveau, critère par critère.
+// Donne la classe CSS d'un critère : "C7.1" devient "critere-c71".
+// Chaque critère a sa couleur (voir style.css, partie « Couleurs des critères »).
+function classeCritere(code) {
+  return "critere-" + code.replace("C", "c").replace(".", "");
+}
+
 // Pour chaque niveau, on calcule le nombre de points minimum à partir du seuil :
 // note = 5 × points / points possibles, donc points minimum = seuil × points possibles / 5.
 function afficherDescripteurs() {
@@ -1441,7 +1447,7 @@ function afficherDescripteurs() {
     }
 
     const bloc = document.createElement("div");
-    bloc.className = "descripteur";
+    bloc.className = "descripteur " + classeCritere(critere.code);
     const titre = document.createElement("h3");
     titre.textContent = critere.code + " " + critere.nom + " : " + possibles + " points";
     bloc.appendChild(titre);
@@ -3092,7 +3098,7 @@ function remplirDetailBranche(resultats) {
   for (let i = 0; i < resultats.criteres.length; i++) {
     const critere = resultats.criteres[i];
     const ligne = document.createElement("li");
-    ligne.className = "critere-ligne";
+    ligne.className = "critere-ligne " + classeCritere(critere.code);
 
     const nom = document.createElement("span");
     nom.className = "critere-nom";

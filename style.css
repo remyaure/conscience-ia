@@ -43,6 +43,10 @@
   --lumiere: #F3E7C6;      /* texte clair sur fond nuit */
   --marine-fonce: #162A4D; /* survol des boutons */
   --alerte: #8A2F24;       /* seulement pour « tout effacer » */
+  --c71: #2B4C8C;          /* C7.1 Jugement éthique : bleu */
+  --c72: #9E7C2E;          /* C7.2 Sens et projet de vie : or */
+  --c72-texte: #7A5E1F;
+  --c73: #2F6B5E;          /* C7.3 Discernement intuitif : vert */
 
   /* Polices */
   --police-titre: "Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -253,11 +257,49 @@ a:hover {
   gap: var(--espace-5);
 }
 
+/* L'en-tête des pages : le même ciel de nuit que l'accueil,
+   avec une petite lueur dorée, comme si la lampe restait allumée.
+   Le fond (::before) prend toute la largeur de l'écran. */
 .page-tete {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--espace-2);
+  margin-top: calc(-1 * var(--espace-4));
+  padding: var(--espace-5) 0 var(--espace-4);
+  color: var(--lumiere);
+}
+
+.page-tete::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 18% 45%, rgba(243, 231, 198, 0.13), rgba(243, 231, 198, 0) 38%),
+    var(--nuit);
+}
+
+.page-tete > * {
   max-width: var(--largeur-texte);
+}
+
+.page-tete h1 {
+  color: var(--lumiere);
+}
+
+.page-tete .chapeau {
+  color: rgba(243, 231, 198, 0.82);
+}
+
+/* Le fond pleine largeur ne doit pas créer de barre de défilement horizontale */
+#contenu {
+  overflow-x: clip;
 }
 
 .chapeau {
@@ -908,6 +950,33 @@ legend {
   flex-direction: column;
   gap: var(--espace-2);
   scroll-margin-top: 6rem;
+}
+
+/* Entre deux parties : un filet fin avec un point doré au milieu */
+.article > .partie + .partie {
+  position: relative;
+  padding-top: var(--espace-4);
+}
+
+.article > .partie + .partie::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--trait);
+}
+
+.article > .partie + .partie::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--or);
 }
 
 .partie > h3 {
@@ -2870,4 +2939,48 @@ legend {
   .descripteurs {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+
+/* ---------- Couleurs des critères ----------
+   Chaque critère garde la même couleur partout : cartes d'exercices,
+   pages d'exercice, niveaux et jauges de la Boussole. */
+.critere-c71 {
+  --couleur-critere: var(--c71);
+  --couleur-critere-texte: var(--c71);
+}
+
+.critere-c72 {
+  --couleur-critere: var(--c72);
+  --couleur-critere-texte: var(--c72-texte);
+}
+
+.critere-c73 {
+  --couleur-critere: var(--c73);
+  --couleur-critere-texte: var(--c73);
+}
+
+.carte-exercice[class*="critere-"] {
+  border-top: 4px solid var(--couleur-critere);
+}
+
+.carte-exercice[class*="critere-"] .carte-numero {
+  color: var(--couleur-critere-texte);
+}
+
+.critere-exercice[class*="critere-"] {
+  color: var(--couleur-critere-texte);
+}
+
+.descripteur {
+  padding-top: var(--espace-2);
+  border-top: 3px solid var(--couleur-critere, var(--trait));
+}
+
+.descripteur h3 {
+  color: var(--couleur-critere-texte, var(--marine));
+}
+
+.critere-ligne .jauge-remplie {
+  background: var(--couleur-critere, var(--or));
 }
