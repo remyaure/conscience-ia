@@ -666,8 +666,8 @@ legend {
   gap: var(--espace-4);
   text-align: center;
   /* Position et taille du rond de lumière (modifiées par script.js) */
-  --x: 50%;
-  --y: 35%;
+  --x: 50vw;
+  --y: 200px;
   --r: clamp(150px, 20vw, 220px);
 }
 
@@ -724,18 +724,26 @@ legend {
   line-height: 1.4;
 }
 
-/* L'ombre : transparente au centre du rond, presque noire autour */
+/* L'ombre : transparente au centre du rond, presque noire autour.
+   Elle est deux fois plus grande que le bandeau, avec le rond au milieu.
+   Pour suivre la souris, on la DÉPLACE (transform) au lieu de la redessiner :
+   le navigateur n'a presque rien à recalculer, donc ça reste fluide. */
 .ombre {
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: 200%;
+  height: 200%;
   z-index: 1;
   pointer-events: none;
   background: radial-gradient(
-    circle at var(--x) var(--y),
+    circle at 50% 50%,
     rgba(13, 24, 48, 0) 0,
     rgba(13, 24, 48, 0) var(--r),
     rgba(13, 24, 48, 0.96) calc(var(--r) + 130px)
   );
+  transform: translate(var(--x), var(--y)) translate(-50%, -50%);
+  will-change: transform;
 }
 
 /* Au-dessus de l'ombre : toujours visible */

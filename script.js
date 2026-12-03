@@ -1056,11 +1056,27 @@ function ajouterBoutonsFin(conteneur, idExercice) {
 
 function initialiserLampe() {
   const bandeau = el("hero-lampe");
+  const ombre = bandeau.querySelector(".ombre");
+  let dernierX = 0;
+  let dernierY = 0;
+  let dessinPrevu = false;
+
+  // On ne bouge la lumière qu'une fois par image affichée (et pas à chaque
+  // petit mouvement de souris), et on ne touche qu'à l'ombre, pas au bandeau entier.
+  function dessinerLampe() {
+    const cadre = bandeau.getBoundingClientRect();
+    ombre.style.setProperty("--x", (dernierX - cadre.left) + "px");
+    ombre.style.setProperty("--y", (dernierY - cadre.top) + "px");
+    dessinPrevu = false;
+  }
 
   function deplacerLampe(evenement) {
-    const cadre = bandeau.getBoundingClientRect();
-    bandeau.style.setProperty("--x", (evenement.clientX - cadre.left) + "px");
-    bandeau.style.setProperty("--y", (evenement.clientY - cadre.top) + "px");
+    dernierX = evenement.clientX;
+    dernierY = evenement.clientY;
+    if (!dessinPrevu) {
+      dessinPrevu = true;
+      requestAnimationFrame(dessinerLampe);
+    }
   }
 
   bandeau.addEventListener("pointermove", deplacerLampe);
@@ -1078,8 +1094,9 @@ function centrerLampe() {
   const cadreTitre = el("hero-texte").getBoundingClientRect();
   const x = cadreTitre.left - cadreBandeau.left + cadreTitre.width / 2;
   const y = cadreTitre.top - cadreBandeau.top + cadreTitre.height / 2;
-  bandeau.style.setProperty("--x", x + "px");
-  bandeau.style.setProperty("--y", y + "px");
+  const ombre = bandeau.querySelector(".ombre");
+  ombre.style.setProperty("--x", x + "px");
+  ombre.style.setProperty("--y", y + "px");
 }
 
 function preparerAccueil() {
