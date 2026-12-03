@@ -6,7 +6,7 @@
 
 Site web de la SAé « Explore ta singularité » (L2 Informatique, Université de La Réunion), relié à la plateforme LIANA.
 
-Le site explique ce qu'est la conscience et ce que sont les 7C, propose trois petits jeux pour commencer, puis sept exercices courts sur la conscience face à l'IA, puis dessine la Boussole 7C de la personne : un radar à sept branches où la branche Conscience est remplie. Les six autres branches restent « à explorer sur LIANA ».
+Le site explique ce qu'est la conscience et ce que sont les 7C, propose trois exercices pour commencer, puis sept exercices courts sur la conscience face à l'IA, puis dessine la Boussole 7C de la personne : un radar à sept branches où la branche Conscience est remplie. Les six autres branches restent « à explorer sur LIANA ».
 
 
 ## Le nom
@@ -52,7 +52,7 @@ Une adresse peut aussi viser une partie de page (par exemple `#conscience-niveau
 
 ## Pour commencer (pour toi)
 
-Trois petits jeux pour revoir le cours avant de s'évaluer. Ils sont « pour toi » : ils ne comptent pas dans la Boussole.
+Trois exercices pour découvrir les notions de base avant de s'évaluer. Ils sont « pour toi » : ils ne comptent pas dans la Boussole.
 
 - Les mots de la conscience : relier 7 mots à leur définition.
 - La carte mentale : ranger 13 étiquettes dans 4 branches autour de « Conscience ».
