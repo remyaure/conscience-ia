@@ -1,0 +1,2824 @@
+/* =============================================================
+   Aux commandes (Conscience & IA) : feuille de style
+
+   Idée de mise en page : un site aéré, aligné à gauche, avec un
+   menu en haut et un pied de page. Beaucoup de blanc autour du
+   texte : il laisse le temps de lire et de choisir.
+
+   Couleurs : charte LIANA (marine pour les 4C, or pour les 3C).
+   La Conscience est un des 3C, donc l'or sert à tout ce qui la touche.
+
+   Plan du fichier
+     1. Variables (couleurs, polices, tailles)
+     2. Base
+     3. En-tête et menu
+     4. Pages et mise en page générale
+     5. Boutons, choix, champs
+     6. Accueil
+     7. Page « La conscience »
+     8. Page « Les 7C »
+     9. Page « Exercices » et pages d'exercice
+    10. Page « Ma Boussole »
+    11. Pied de page et message discret
+    12. Écrans étroits et animations réduites
+   ============================================================= */
+
+
+/* ---------- 1. Variables ---------- */
+
+:root {
+  /* Couleurs de base (charte LIANA) */
+  --nuit: #0D1830;         /* le noir de la maison, sur l'accueil */
+  --marine: #1F3864;       /* 4C, titres, boutons */
+  --or: #9E7C2E;           /* 3C, donc la Conscience */
+  --gris: #595959;         /* texte secondaire */
+  --papier: #FFFFFF;       /* fond de la page */
+  --trait: #DCE1EA;        /* filets et bordures */
+
+  /* Couleurs dérivées */
+  --encre: #1C2333;        /* texte courant */
+  --or-texte: #7A5E1F;     /* or plus foncé, lisible en petit */
+  --or-voile: #F7F1E3;     /* fond doré très léger */
+  --voile: #F2F4F8;        /* fond marine très léger */
+  --lumiere: #F3E7C6;      /* texte clair sur fond nuit */
+  --marine-fonce: #162A4D; /* survol des boutons */
+  --alerte: #8A2F24;       /* seulement pour « tout effacer » */
+
+  /* Polices */
+  --police-titre: "Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --police-texte: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Échelle des tailles (rapport 1,25 environ) */
+  --taille-petite: 0.875rem;
+  --taille-normale: 1.0625rem;
+  --taille-moyenne: 1.25rem;
+  --taille-grande: 1.5625rem;
+  --taille-h2: clamp(1.75rem, 3.6vw, 2.25rem);
+  --taille-h1: clamp(2.4rem, 6vw, 3.6rem);
+  --taille-geante: clamp(3.4rem, 11vw, 6.5rem);
+
+  /* Espacements */
+  --espace-1: 0.5rem;
+  --espace-2: 1rem;
+  --espace-3: 1.5rem;
+  --espace-4: 2.5rem;
+  --espace-5: 4rem;
+
+  --marge: max(1rem, 4vw);   /* marge sur les côtés de la page */
+  --largeur-site: 72rem;
+  --largeur-texte: 42rem;
+  --rayon: 10px;
+
+  color-scheme: light;
+}
+
+
+/* ---------- 2. Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: var(--taille-normale);
+  line-height: 1.6;
+}
+
+/* L'attribut hidden doit toujours cacher, même si une classe met display: flex */
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--marine);
+  text-wrap: balance;
+}
+
+h1 {
+  font-family: var(--police-titre);
+  font-weight: 300;
+  font-size: var(--taille-h1);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-family: var(--police-titre);
+  font-weight: 300;
+  font-size: var(--taille-h2);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: var(--taille-moyenne);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Un titre de niveau 2 plus discret, en police de texte */
+.titre-petit {
+  font-family: var(--police-texte);
+  font-weight: 700;
+  font-size: var(--taille-moyenne);
+  line-height: 1.3;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+a {
+  color: var(--marine);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--or-texte);
+}
+
+/* Les titres reçoivent le focus quand on change de page : pas de cadre dessus */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 3px;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: -9999px;
+}
+
+.lien-evitement:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--papier);
+}
+
+
+/* ---------- 3. En-tête et menu ---------- */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--papier);
+  border-bottom: 1px solid var(--trait);
+}
+
+.entete-dedans {
+  max-width: var(--largeur-site);
+  margin: 0 auto;
+  padding: 0.5rem var(--marge);
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+.marque {
+  font-family: var(--police-titre);
+  font-size: 1.55rem;
+  color: var(--marine);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* « Conscience & IA », en petit à côté du nom */
+.marque-sous {
+  margin-left: 0.4rem;
+  font-family: var(--police-texte);
+  font-size: var(--taille-petite);
+  color: var(--or-texte);
+}
+
+.menu {
+  margin-left: auto;
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.menu a {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 2px solid transparent;
+  color: var(--encre);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu a:hover {
+  color: var(--marine);
+  border-bottom-color: var(--trait);
+}
+
+/* La rubrique en cours est soulignée en or */
+.menu a[aria-current="page"] {
+  color: var(--marine);
+  font-weight: 700;
+  border-bottom-color: var(--or);
+}
+
+
+/* ---------- 4. Pages et mise en page générale ---------- */
+
+.page-dedans {
+  max-width: var(--largeur-site);
+  margin: 0 auto;
+  padding: var(--espace-4) var(--marge) var(--espace-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+}
+
+.page-tete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  max-width: var(--largeur-texte);
+}
+
+.chapeau {
+  font-size: var(--taille-moyenne);
+  line-height: 1.5;
+  max-width: 38em;
+}
+
+.texte-large {
+  font-size: var(--taille-moyenne);
+  line-height: 1.5;
+  max-width: 38em;
+}
+
+.note {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+}
+
+/* Une « bande » : une section de page, avec son titre */
+.bande {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  scroll-margin-top: 6rem;
+}
+
+.bande > p {
+  max-width: 40em;
+}
+
+.bande-deux {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--espace-4) var(--espace-5);
+  align-items: start;
+}
+
+.bande-voile {
+  padding: var(--espace-4);
+  border-radius: var(--rayon);
+  background: var(--voile);
+}
+
+.colonne-texte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+
+.encadre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  padding: var(--espace-3);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  max-width: var(--largeur-texte);
+}
+
+.encadre-or {
+  border-color: var(--or);
+  background: var(--or-voile);
+}
+
+.citation {
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--or);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.citation p {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: var(--taille-grande);
+  line-height: 1.35;
+  color: var(--encre);
+}
+
+.citation footer {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+}
+
+.lien-suite {
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+.actions-centre {
+  justify-content: center;
+}
+
+
+/* ---------- 5. Boutons, choix, champs ---------- */
+
+.bouton {
+  font: inherit;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.65rem 1.4rem;
+  border: 2px solid var(--marine);
+  border-radius: var(--rayon);
+  background: var(--marine);
+  color: #FFFFFF;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.bouton:hover {
+  background: var(--marine-fonce);
+  border-color: var(--marine-fonce);
+  color: #FFFFFF;
+}
+
+.bouton:disabled,
+.bouton:disabled:hover {
+  background: var(--voile);
+  border-color: var(--trait);
+  color: #7D8390;
+  cursor: not-allowed;
+}
+
+.bouton-secondaire {
+  background: transparent;
+  color: var(--marine);
+}
+
+.bouton-secondaire:hover {
+  background: var(--voile);
+  border-color: var(--marine);
+  color: var(--marine);
+}
+
+.bouton-petit {
+  min-height: 40px;
+  padding: 0.35rem 0.9rem;
+  font-size: var(--taille-petite);
+}
+
+.bouton-discret {
+  background: transparent;
+  border-color: transparent;
+  color: var(--gris);
+  font-weight: 400;
+  text-decoration: underline;
+  padding-inline: 0.5rem;
+}
+
+.bouton-discret:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--encre);
+}
+
+.bouton-alerte {
+  background: var(--alerte);
+  border-color: var(--alerte);
+}
+
+.bouton-alerte:hover {
+  background: #6E241B;
+  border-color: #6E241B;
+}
+
+/* Les boutons sur le fond nuit de l'accueil */
+.bouton-clair {
+  background: var(--lumiere);
+  border-color: var(--lumiere);
+  color: var(--nuit);
+}
+
+.bouton-clair:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--nuit);
+}
+
+.bouton-contour-clair {
+  background: transparent;
+  border-color: var(--lumiere);
+  color: var(--lumiere);
+}
+
+.bouton-contour-clair:hover {
+  background: rgba(243, 231, 198, 0.12);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+/* Les options : des boutons qu'on choisit dans une liste */
+.choix-colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.choix-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.choix-trois {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.choix-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.option {
+  font: inherit;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.85rem 1.1rem;
+  border: 1.5px solid var(--trait);
+  border-radius: var(--rayon);
+  background: var(--papier);
+  color: var(--encre);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.choix-ligne .option {
+  width: auto;
+}
+
+.option:hover {
+  border-color: var(--marine);
+}
+
+.option[aria-pressed="true"] {
+  border-color: var(--marine);
+  background: var(--voile);
+  box-shadow: inset 4px 0 0 var(--marine);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option:disabled:hover {
+  border-color: var(--trait);
+}
+
+.option-titre {
+  font-weight: 700;
+  color: var(--marine);
+}
+
+.option-texte {
+  color: var(--gris);
+}
+
+/* Option sans titre en gras (une phrase entière) */
+.option-simple .option-titre {
+  font-weight: 400;
+  color: var(--encre);
+}
+
+/* Après une réponse : la bonne option en or */
+.option.juste,
+.option.juste:disabled:hover {
+  border-color: var(--or);
+  background: var(--or-voile);
+  box-shadow: inset 4px 0 0 var(--or);
+}
+
+.option.juste .option-titre::after {
+  content: "  ✓";
+  color: var(--or-texte);
+}
+
+.option.faux {
+  background: var(--voile);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-weight: 700;
+  color: var(--marine);
+}
+
+textarea,
+input[type="text"] {
+  font: inherit;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--trait);
+  border-radius: var(--rayon);
+  background: var(--papier);
+  color: var(--encre);
+  resize: vertical;
+}
+
+textarea:focus,
+input[type="text"]:focus {
+  border-color: var(--marine);
+}
+
+.case {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-weight: 400;
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.case input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--marine);
+}
+
+fieldset.groupe {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  color: var(--marine);
+}
+
+/* Un retour : un filet or à gauche, comme une note dans la marge */
+.retour {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 3px solid var(--or);
+}
+
+.liste-engagements {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.liste-engagements li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.liste-engagements li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--or);
+  border-radius: 2px;
+}
+
+
+/* ---------- 6. Accueil ---------- */
+
+/* Le bandeau de la lampe */
+.hero-lampe {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4rem, 11vw, 7.5rem) var(--marge) clamp(3rem, 7vw, 5rem);
+  background: var(--nuit);
+  color: var(--lumiere);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-4);
+  text-align: center;
+  /* Position et taille du rond de lumière (modifiées par script.js) */
+  --x: 50%;
+  --y: 35%;
+  --r: clamp(150px, 20vw, 220px);
+}
+
+.maison-mots {
+  position: absolute;
+  inset: 0;
+}
+
+.piece {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  color: var(--lumiere);
+  white-space: nowrap;
+}
+
+.hero-texte {
+  position: relative;
+  max-width: 42rem;
+}
+
+/* L'accroche reste étroite pour bien se lire */
+.hero-accroche {
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-surtitre {
+  margin-bottom: 0.6rem;
+  font-size: var(--taille-moyenne);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--lumiere);
+}
+
+.hero-titre {
+  font-weight: 200;
+  font-size: var(--taille-geante);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.hero-accroche {
+  margin-top: 1rem;
+  font-family: var(--police-titre);
+  font-weight: 300;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.4;
+}
+
+/* L'ombre : transparente au centre du rond, presque noire autour */
+.ombre {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--x) var(--y),
+    rgba(13, 24, 48, 0) 0,
+    rgba(13, 24, 48, 0) var(--r),
+    rgba(13, 24, 48, 0.96) calc(var(--r) + 130px)
+  );
+}
+
+/* Au-dessus de l'ombre : toujours visible */
+.hero-commandes {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-3);
+  max-width: 36rem;
+}
+
+.hero-intro {
+  font-size: var(--taille-moyenne);
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+
+.consigne-lampe {
+  font-size: var(--taille-petite);
+  color: #B9C2D3;
+}
+
+/* Les 3 étapes */
+.etapes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-4);
+}
+
+.etape {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: var(--espace-2);
+  border-top: 2px solid var(--marine);
+}
+
+.etape-numero {
+  font-family: var(--police-titre);
+  font-weight: 300;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--or-texte);
+}
+
+.etape-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-weight: 700;
+}
+
+/* Le schéma : ce qui t'arrive, ta conscience, ce que tu fais */
+.schema-espace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+.schema-boite {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: var(--espace-3);
+  border: 1.5px solid var(--marine);
+  border-radius: var(--rayon);
+}
+
+.schema-nom {
+  font-family: var(--police-titre);
+  font-size: var(--taille-grande);
+  color: var(--marine);
+}
+
+.schema-milieu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: var(--or-texte);
+}
+
+.schema-nom-espace {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: var(--taille-grande);
+}
+
+.schema-trait {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--or);
+}
+
+/* L'aperçu de la Boussole sur l'accueil */
+.apercu-boussole {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  padding: var(--espace-3);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+}
+
+
+/* ---------- 7. Page « La conscience » ---------- */
+
+.article-grille {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--espace-5);
+  align-items: start;
+}
+
+/* Le sommaire reste visible quand on descend dans la page */
+.sommaire {
+  position: sticky;
+  top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: var(--taille-petite);
+}
+
+.sommaire-titre {
+  font-weight: 700;
+  color: var(--gris);
+}
+
+.sommaire ol {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sommaire a {
+  text-decoration: none;
+}
+
+.sommaire a:hover {
+  text-decoration: underline;
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+  max-width: 46rem;
+}
+
+/* Une partie de l'article */
+.partie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  scroll-margin-top: 6rem;
+}
+
+.partie > h3 {
+  margin-top: var(--espace-2);
+}
+
+.definition {
+  font-size: var(--taille-moyenne);
+  line-height: 1.5;
+}
+
+/* « À retenir » : un fond doré léger */
+.a-retenir {
+  padding: var(--espace-2) var(--espace-3);
+  border-radius: var(--rayon);
+  background: var(--or-voile);
+}
+
+.liste-pas {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--trait);
+}
+
+.liste-pas li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.liste-pas strong {
+  color: var(--marine);
+}
+
+/* La maison de l'esprit : 6 pièces dans le noir */
+.maison-esprit {
+  max-width: 30rem;
+  width: 100%;
+}
+
+.toit {
+  height: 3.2rem;
+  background: var(--nuit);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.pieces-maison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: var(--nuit);
+}
+
+.piece-maison {
+  font: inherit;
+  font-size: var(--taille-petite);
+  min-height: 5rem;
+  padding: 0.5rem;
+  border: 0;
+  background: #17264A;
+  color: #8D98AE;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.piece-maison:hover {
+  color: var(--lumiere);
+}
+
+/* La pièce éclairée par la lampe */
+.piece-maison.eclairee {
+  background: radial-gradient(circle, #FFF6DD 0, var(--lumiere) 60%, #E6D3A0 100%);
+  color: var(--nuit);
+  font-weight: 700;
+}
+
+.legende-maison {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: var(--taille-moyenne);
+  color: var(--encre);
+}
+
+.lexique {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-2) var(--espace-4);
+}
+
+.lexique dt {
+  font-weight: 700;
+  color: var(--marine);
+}
+
+/* Les 4 niveaux : un escalier qui monte vers la droite */
+.escalier-niveaux {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.niveau-marche {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  padding: 0.7rem 1rem;
+  border-left: 4px solid var(--or);
+  background: var(--voile);
+}
+
+.niveau-4 {
+  margin-left: 36%;
+  background: var(--or-voile);
+}
+
+.niveau-3 {
+  margin-left: 24%;
+}
+
+.niveau-2 {
+  margin-left: 12%;
+}
+
+.niveau-nom {
+  font-weight: 700;
+  color: var(--marine);
+}
+
+.niveau-en {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gris);
+}
+
+.niveau-phrase {
+  grid-column: 1;
+  color: var(--encre);
+}
+
+.niveau-etage {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: var(--taille-petite);
+  font-weight: 700;
+  color: var(--or-texte);
+}
+
+/* Trois colonnes séparées par des filets (pas de cartes) */
+.trois-colonnes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-3);
+}
+
+.vision {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: var(--espace-2);
+  border-top: 2px solid var(--marine);
+}
+
+.vision h3 {
+  font-size: var(--taille-normale);
+}
+
+.vision-ia {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+}
+
+.exemple-court {
+  font-family: var(--police-titre);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-3);
+}
+
+.argument {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: var(--espace-3);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+}
+
+.argument ul {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* Le chemin en 4 marches */
+.chemin {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.chemin li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem;
+  border-top: 3px solid var(--or);
+  background: var(--voile);
+  font-size: var(--taille-petite);
+}
+
+.chemin li:nth-child(1) {
+  min-height: 7rem;
+}
+
+.chemin li:nth-child(2) {
+  min-height: 8.5rem;
+}
+
+.chemin li:nth-child(3) {
+  min-height: 10rem;
+}
+
+.chemin li:nth-child(4) {
+  min-height: 11.5rem;
+}
+
+.chemin-nom {
+  font-size: var(--taille-normale);
+  font-weight: 700;
+  color: var(--marine);
+}
+
+.liste-criteres-texte {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* La respiration carrée : un point fait le tour du carré */
+.carre-zone {
+  padding: 12px;
+}
+
+.carre {
+  position: relative;
+  width: 8rem;
+  height: 8rem;
+  border: 2px solid var(--or);
+}
+
+.carre-point {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--or);
+}
+
+/* 16 secondes par tour (4 côtés de 4 secondes), 3 tours */
+.carre.actif .carre-point {
+  animation: tour-du-carre 16s linear 3;
+}
+
+@keyframes tour-du-carre {
+  0% {
+    top: -9px;
+    left: -9px;
+  }
+  25% {
+    top: -9px;
+    left: calc(100% - 7px);
+  }
+  50% {
+    top: calc(100% - 7px);
+    left: calc(100% - 7px);
+  }
+  75% {
+    top: calc(100% - 7px);
+    left: -9px;
+  }
+  100% {
+    top: -9px;
+    left: -9px;
+  }
+}
+
+.phase-carre {
+  font-size: var(--taille-petite);
+  color: var(--or-texte);
+  font-weight: 700;
+  min-height: 2.6em;
+}
+
+.rituel {
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.liens-externes {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.liens-externes span {
+  color: var(--gris);
+  font-size: var(--taille-petite);
+}
+
+.liens-externes span::before {
+  content: " ";
+}
+
+
+/* ---------- 8. Page « Les 7C » ---------- */
+
+/* La croix en haut, le panneau de détail en dessous */
+.croix-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-3);
+  max-width: 46rem;
+}
+
+/* La croix : une grille de 5 colonnes et 3 lignes, avec deux traits qui se croisent */
+.croix {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 4.2rem);
+  gap: 0.5rem;
+  background:
+    linear-gradient(var(--trait), var(--trait)) center / 100% 2px no-repeat,
+    linear-gradient(var(--trait), var(--trait)) center / 2px 100% no-repeat;
+}
+
+.c-bouton {
+  font: inherit;
+  font-size: var(--taille-petite);
+  font-weight: 700;
+  padding: 0.3rem;
+  border: 2px solid currentColor;
+  border-radius: var(--rayon);
+  background: var(--papier);
+  cursor: pointer;
+  hyphens: auto;
+}
+
+.c-4c {
+  color: var(--marine);
+}
+
+.c-3c {
+  color: var(--or-texte);
+}
+
+.c-bouton[aria-pressed="true"].c-4c {
+  background: var(--marine);
+  border-color: var(--marine);
+  color: #FFFFFF;
+}
+
+.c-bouton[aria-pressed="true"].c-3c {
+  background: var(--or);
+  border-color: var(--or);
+  color: #FFFFFF;
+}
+
+/* La place de chaque compétence dans la croix */
+.c-conscience {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.c-critique {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.c-creativite {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.c-coeur {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.c-communication {
+  grid-column: 4;
+  grid-row: 2;
+}
+
+.c-collaboration {
+  grid-column: 5;
+  grid-row: 2;
+}
+
+.c-corps {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+.croix-panneau {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: var(--espace-3);
+  border-left: 4px solid var(--or);
+  background: var(--voile);
+  min-height: 15rem;
+}
+
+.croix-panneau.panneau-4c {
+  border-left-color: var(--marine);
+}
+
+.panneau-famille {
+  font-size: var(--taille-petite);
+  font-weight: 700;
+  color: var(--gris);
+}
+
+.panneau-deux {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-2);
+}
+
+.panneau-etiquette {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+}
+
+.panneau-valeur {
+  font-weight: 700;
+}
+
+.groupe-c {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+
+.groupe-sous {
+  color: var(--gris);
+}
+
+.liste-c {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--trait);
+}
+
+.liste-c li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.liste-c-nom {
+  font-weight: 700;
+}
+
+.liste-c .c-4c .liste-c-nom,
+.liste-c-nom.c-4c {
+  color: var(--marine);
+}
+
+.liste-c-nom.c-3c {
+  color: var(--or-texte);
+}
+
+.liste-c-ia {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+}
+
+
+/* ---------- 9. Page « Exercices » et pages d'exercice ---------- */
+
+.progression-ligne {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+.progression {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 5px;
+}
+
+/* Carré vide = à explorer, carré or = fait (même langage que les « Premières Fois » de LIANA) */
+.case-progression {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--or);
+  border-radius: 2px;
+}
+
+.case-progression.faite {
+  background: var(--or);
+}
+
+.grille-exercices {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-3);
+}
+
+.carte-exercice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: var(--espace-3);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+}
+
+.carte-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.carte-numero {
+  font-family: var(--police-titre);
+  font-weight: 300;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--or-texte);
+}
+
+.statut {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--taille-petite);
+  font-weight: 700;
+  color: var(--gris);
+}
+
+.statut::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--or);
+  border-radius: 2px;
+}
+
+.statut-fait {
+  color: var(--or-texte);
+}
+
+.statut-fait::before {
+  background: var(--or);
+}
+
+.carte-exercice h3 {
+  font-family: var(--police-texte);
+  font-weight: 700;
+  font-size: var(--taille-moyenne);
+}
+
+/* Page Exercices : un groupe = un titre, une phrase, des cartes */
+.groupe-exercices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+
+.titre-groupe {
+  font-size: var(--taille-grande);
+}
+
+.titre-groupe + .note {
+  margin-top: -0.5rem;
+}
+
+.carte-meta {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+}
+
+.carte-exercice .actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* Pages d'exercice : l'exercice à gauche, « À savoir » à droite */
+.fil-ariane {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+  margin-bottom: calc(-1 * var(--espace-3));
+}
+
+.exercice-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: var(--espace-5);
+  align-items: start;
+}
+
+.exercice-principal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  max-width: var(--largeur-texte);
+}
+
+.a-savoir {
+  position: sticky;
+  top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: var(--espace-3);
+  border-top: 3px solid var(--or);
+  background: var(--or-voile);
+  font-size: var(--taille-petite);
+}
+
+.a-savoir h2 {
+  font-family: var(--police-texte);
+  font-weight: 700;
+  font-size: var(--taille-petite);
+  color: var(--or-texte);
+}
+
+.a-savoir-titre {
+  font-family: var(--police-titre);
+  font-size: var(--taille-grande);
+  line-height: 1.25;
+  color: var(--marine);
+}
+
+.rituel-petit {
+  gap: 0.3rem;
+}
+
+.tete-exercice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  font-size: var(--taille-petite);
+}
+
+.numero-exercice {
+  color: var(--gris);
+}
+
+.critere-exercice {
+  font-weight: 700;
+  color: var(--or-texte);
+}
+
+.etape,
+.jeu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+
+.jeu {
+  gap: var(--espace-3);
+}
+
+.compteur {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Le texte d'une situation : en Spectral, comme une phrase qu'on lit lentement */
+.situation {
+  font-family: var(--police-titre);
+  font-weight: 300;
+  font-size: var(--taille-grande);
+  line-height: 1.35;
+  color: var(--encre);
+}
+
+.question {
+  font-weight: 700;
+}
+
+.resultat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  padding-top: var(--espace-3);
+  border-top: 1px solid var(--trait);
+}
+
+.resultat-titre {
+  font-family: var(--police-titre);
+  font-weight: 300;
+  font-size: var(--taille-grande);
+  line-height: 1.3;
+  color: var(--marine);
+}
+
+.liste-bilan {
+  list-style: none;
+  padding: 0;
+}
+
+.liste-bilan li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.bilan-source {
+  display: block;
+  font-size: var(--taille-petite);
+  font-weight: 700;
+  color: var(--gris);
+}
+
+.bilan-verdict {
+  font-size: var(--taille-petite);
+  text-align: right;
+}
+
+.bilan-verdict.bon {
+  color: var(--or-texte);
+  font-weight: 700;
+}
+
+.bilan-verdict.revoir {
+  color: var(--gris);
+}
+
+.exemple {
+  padding-left: 1rem;
+  border-left: 3px solid var(--or);
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: var(--taille-moyenne);
+  line-height: 1.45;
+}
+
+/* Exercice 1 : qui est conscient ? Un curseur par ligne */
+.curseurs {
+  display: flex;
+  flex-direction: column;
+}
+
+.curseur-ligne {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.curseur-ligne:first-child {
+  border-top: 1px solid var(--trait);
+}
+
+.curseur-nom {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.curseur-ligne input[type="range"] {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--marine);
+  cursor: pointer;
+}
+
+.curseur-ligne input[type="range"]:disabled {
+  cursor: default;
+}
+
+.curseur-bornes {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--taille-petite);
+  color: var(--gris);
+}
+
+.curseur-verdict {
+  margin-top: 0.5rem;
+  font-size: var(--taille-petite);
+  color: var(--gris);
+}
+
+.curseur-ligne.juste .curseur-verdict {
+  font-weight: 700;
+  color: var(--or-texte);
+}
+
+/* Exercice 3 : la spirale et le tri */
+.spirale {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: var(--taille-moyenne);
+}
+
+/* Chaque pensée descend un peu plus bas : la spirale */
+.spirale li:nth-child(2) {
+  padding-left: 1.5rem;
+}
+
+.spirale li:nth-child(3) {
+  padding-left: 3rem;
+}
+
+.spirale li:nth-child(4) {
+  padding-left: 4.5rem;
+}
+
+.tri {
+  border-top: 1px solid var(--trait);
+}
+
+.ligne-tri {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.bascule {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1.5px solid var(--trait);
+  border-radius: 999px;
+}
+
+.bascule button {
+  font: inherit;
+  font-size: 0.9rem;
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--marine);
+  cursor: pointer;
+}
+
+.bascule button[aria-pressed="true"] {
+  background: var(--marine);
+  color: #FFFFFF;
+}
+
+.bascule button:disabled {
+  cursor: default;
+}
+
+.ligne-tri-verdict {
+  grid-column: 1 / -1;
+  font-size: var(--taille-petite);
+}
+
+.ligne-tri.juste .ligne-tri-verdict {
+  color: var(--or-texte);
+  font-weight: 700;
+}
+
+.ligne-tri.faux .ligne-tri-verdict {
+  color: var(--gris);
+}
+
+.phrase-transformee {
+  font-family: var(--police-titre);
+  font-size: var(--taille-grande);
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--marine);
+}
+
+/* Exercice 5 : le QCM, en deux temps */
+.etape-qcm {
+  margin-top: var(--espace-3);
+}
+
+/* Petit titre au-dessus d'une liste (étiquettes, colonnes, choix) */
+.titre-colonne {
+  margin-bottom: 0.5rem;
+  font-size: var(--taille-petite);
+  font-weight: 700;
+  color: var(--gris);
+}
+
+/* Échauffement 1 : les mots à gauche, les définitions à droite */
+.association {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--espace-3);
+}
+
+.pile-mots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.carte-mot {
+  font: inherit;
+  position: relative;
+  min-height: 48px;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--trait);
+  border-radius: var(--rayon);
+  background: var(--papier);
+  color: var(--encre);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Les mots (colonne de gauche) sont en gras */
+.carte-mot:not(.carte-definition) {
+  font-weight: 700;
+  color: var(--marine);
+}
+
+.carte-mot:hover {
+  border-color: var(--marine);
+}
+
+.carte-mot[aria-pressed="true"] {
+  border-color: var(--marine);
+  background: var(--voile);
+  box-shadow: inset 4px 0 0 var(--marine);
+}
+
+.carte-mot.trouve,
+.carte-mot.trouve:hover {
+  padding-left: 2.7rem;
+  border-color: var(--or);
+  background: var(--or-voile);
+  color: var(--or-texte);
+  cursor: default;
+}
+
+/* Le numéro de la paire : le mot et sa définition ont le même */
+.carte-mot.trouve::before {
+  content: attr(data-paire);
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--or);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Échauffement 2 : la carte mentale */
+.reserve-etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 3.6rem;
+  margin-bottom: var(--espace-3);
+  padding: 0.75rem;
+  border: 1.5px dashed var(--trait);
+  border-radius: var(--rayon);
+}
+
+.etiquette-carte {
+  font: inherit;
+  font-size: var(--taille-petite);
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  border: 1.5px solid var(--marine);
+  border-radius: 999px;
+  background: var(--papier);
+  color: var(--marine);
+  cursor: grab;
+}
+
+.etiquette-carte[aria-pressed="true"] {
+  background: var(--marine);
+  color: #FFFFFF;
+}
+
+.etiquette-carte.juste {
+  border-color: var(--or);
+  background: var(--or-voile);
+  color: var(--or-texte);
+  cursor: default;
+}
+
+.etiquette-carte.faux {
+  border-color: var(--trait);
+  background: var(--papier);
+  color: var(--gris);
+  cursor: default;
+}
+
+/* « Conscience » au milieu, deux branches de chaque côté */
+.carte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    "b1 centre b2"
+    "b3 centre b4";
+  gap: var(--espace-2);
+}
+
+.carte-centre {
+  grid-area: centre;
+  align-self: center;
+  padding: 0 0.5rem;
+  font-family: var(--police-titre);
+  font-size: var(--taille-grande);
+  color: var(--or-texte);
+}
+
+.carte-branche-1 { grid-area: b1; }
+.carte-branche-2 { grid-area: b2; }
+.carte-branche-3 { grid-area: b3; }
+.carte-branche-4 { grid-area: b4; }
+
+.carte-branche {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 8rem;
+  padding: 0.8rem;
+  border: 1.5px solid var(--trait);
+  border-radius: var(--rayon);
+  background: var(--voile);
+}
+
+/* Quand on glisse une étiquette au-dessus */
+.carte-branche.survol {
+  border-color: var(--marine);
+}
+
+.carte-branche-titre {
+  font: inherit;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--marine);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.carte-branche-titre:disabled {
+  cursor: default;
+}
+
+.carte-branche-contenu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Exercice 4 : le prompt */
+.prompt-reflexe {
+  font-family: var(--police-titre);
+  font-size: var(--taille-grande);
+  color: var(--gris);
+  text-decoration: line-through;
+  text-decoration-color: var(--or);
+  text-decoration-thickness: 1.5px;
+}
+
+.grille-prompt {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.grille-prompt li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gris);
+}
+
+/* Carré vide = pas encore repéré, carré or = repéré */
+.grille-prompt li::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--or);
+  border-radius: 2px;
+}
+
+.grille-prompt li.allume {
+  color: var(--encre);
+}
+
+.grille-prompt li.allume::before {
+  background: var(--or);
+}
+
+/* Exercice 6 : les valeurs */
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pastille {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border: 1.5px solid var(--trait);
+  border-radius: 999px;
+  background: var(--papier);
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.pastille:hover {
+  border-color: var(--or);
+}
+
+.pastille[aria-pressed="true"] {
+  border-color: var(--or);
+  background: var(--or-voile);
+  color: var(--or-texte);
+  font-weight: 700;
+}
+
+
+/* ---------- 10. Page « Ma Boussole » ---------- */
+
+.boussole-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--espace-4);
+  align-items: center;
+}
+
+.boussole-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-1);
+}
+
+.boussole-cadre {
+  position: relative;
+}
+
+.radar {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.anneau {
+  fill: none;
+  stroke: #E4E8EF;
+  stroke-width: 1;
+}
+
+.axe {
+  stroke: #E4E8EF;
+  stroke-width: 1;
+}
+
+.etiquette {
+  font-family: var(--police-texte);
+  font-size: 15px;
+}
+
+#boussole-svg .etiquette {
+  cursor: help;
+}
+
+.etiquette-4c {
+  fill: var(--marine);
+}
+
+.etiquette-3c {
+  fill: var(--or-texte);
+}
+
+.etiquette-active {
+  font-weight: 700;
+}
+
+.etiquette:focus {
+  outline: none;
+}
+
+.etiquette:focus-visible {
+  text-decoration: underline;
+}
+
+.graduation {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  fill: var(--gris);
+}
+
+.aiguille {
+  stroke: var(--or);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.point-aujourdhui {
+  fill: var(--or);
+  stroke: var(--papier);
+  stroke-width: 2;
+}
+
+/* La branche qui vient d'être activée pulse 2 secondes, puis revient au calme */
+.point-aujourdhui.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1s ease-in-out 2;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.6);
+  }
+}
+
+.point-avant {
+  fill: var(--papier);
+  stroke: var(--or);
+  stroke-width: 2;
+}
+
+.valeur {
+  font-family: var(--police-texte);
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--encre);
+}
+
+.centre {
+  fill: var(--marine);
+}
+
+.legende {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+}
+
+.infobulle {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: min(18rem, 90%);
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  background: var(--marine);
+  color: #FFFFFF;
+  font-size: var(--taille-petite);
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(13, 24, 48, 0.25);
+  pointer-events: none;
+}
+
+.infobulle strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.infobulle-etat {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--lumiere);
+}
+
+.branche-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+
+/* Le chiffre de la branche : c'est l'information principale de la page */
+.note-branche {
+  font-family: var(--police-titre);
+  font-weight: 200;
+  font-size: clamp(3.5rem, 9vw, 5rem);
+  line-height: 1;
+  color: var(--encre);
+  font-variant-numeric: tabular-nums;
+}
+
+.note-branche small {
+  font-family: var(--police-texte);
+  font-size: var(--taille-moyenne);
+  font-weight: 400;
+  color: var(--gris);
+}
+
+.niveau-jour {
+  font-size: var(--taille-moyenne);
+}
+
+.niveau-jour strong {
+  color: var(--or-texte);
+}
+
+.niveau-description {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: var(--taille-moyenne);
+  line-height: 1.4;
+}
+
+.criteres {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.critere-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 1rem;
+}
+
+.critere-nom {
+  font-weight: 700;
+  color: var(--marine);
+}
+
+.critere-code {
+  font-weight: 400;
+  color: var(--gris);
+}
+
+.critere-valeur {
+  font-variant-numeric: tabular-nums;
+}
+
+.critere-phrase {
+  grid-column: 1 / -1;
+  font-size: var(--taille-petite);
+  color: var(--gris);
+}
+
+.jauge {
+  grid-column: 1 / -1;
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--voile);
+  overflow: hidden;
+}
+
+.jauge-remplie {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--or);
+}
+
+.bloc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  padding-top: var(--espace-3);
+  border-top: 1px solid var(--trait);
+}
+
+.bloc > h3 {
+  margin-top: var(--espace-2);
+  font-size: var(--taille-normale);
+}
+
+/* Le chemin en 4 marches cliquables : un escalier qui monte */
+.marches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: end;
+  max-width: 40rem;
+}
+
+.marche {
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--encre);
+  text-align: left;
+  cursor: pointer;
+}
+
+.marche-bloc {
+  display: block;
+  height: calc(1.4rem * var(--niveau));
+  border: 1.5px solid var(--trait);
+  border-radius: 4px 4px 0 0;
+  background: var(--voile);
+  transition: border-color 0.15s;
+}
+
+.marche:hover .marche-bloc {
+  border-color: var(--marine);
+}
+
+/* La marche où te placent tes réponses : en or */
+.marche-reponses .marche-bloc {
+  border-color: var(--or);
+  background: var(--or);
+}
+
+/* La marche que tu as choisie : un cadre marine épais */
+.marche[aria-pressed="true"] .marche-bloc {
+  border: 3px solid var(--marine);
+}
+
+.marche-nom {
+  font-weight: 700;
+  color: var(--marine);
+}
+
+.marche-repere {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+  min-height: 1.4em;
+}
+
+.sept-branches {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0 2rem;
+}
+
+.branche {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+
+.branche-nom {
+  font-weight: 700;
+}
+
+.branche-4c .branche-nom {
+  color: var(--marine);
+}
+
+.branche-3c .branche-nom {
+  color: var(--or-texte);
+}
+
+.branche-valeur {
+  font-size: var(--taille-petite);
+  color: var(--gris);
+  text-align: right;
+}
+
+.apercu-json summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--marine);
+}
+
+.apercu-json pre {
+  margin: 0.75rem 0 0;
+  padding: 1rem;
+  max-height: 22rem;
+  overflow: auto;
+  border-radius: var(--rayon);
+  background: var(--voile);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  padding: var(--espace-2) var(--espace-3);
+  border-left: 3px solid var(--alerte);
+  background: #FBF3F1;
+}
+
+
+/* ---------- 11. Pied de page et message discret ---------- */
+
+.pied {
+  border-top: 1px solid var(--trait);
+  background: var(--voile);
+  font-size: var(--taille-petite);
+}
+
+.pied-dedans {
+  max-width: var(--largeur-site);
+  margin: 0 auto;
+  padding: var(--espace-4) var(--marge);
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr 1.3fr;
+  gap: var(--espace-4);
+}
+
+.pied-colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pied-colonne ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pied-marque {
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+  color: var(--marine);
+}
+
+.pied-titre {
+  font-weight: 700;
+  color: var(--marine);
+}
+
+.message-discret {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 20;
+  max-width: calc(100% - 2rem);
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: var(--marine);
+  color: #FFFFFF;
+  font-size: var(--taille-petite);
+  opacity: 0;
+  transform: translate(-50%, 0.75rem);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.message-discret.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+
+/* ---------- 12. Écrans étroits et animations réduites ---------- */
+
+@media (max-width: 960px) {
+  .article-grille {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espace-4);
+  }
+
+  /* Sur tablette et téléphone, le sommaire ne suit plus la page */
+  .sommaire {
+    position: static;
+    padding: var(--espace-2) var(--espace-3);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon);
+  }
+
+  .exercice-grille {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espace-4);
+  }
+
+  .a-savoir {
+    position: static;
+    max-width: var(--largeur-texte);
+  }
+
+  .boussole-grille {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .entete-dedans {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  /* Sur téléphone, le menu passe sur deux lignes pour que tout reste visible */
+  .menu {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .menu a {
+    padding: 0.4rem 0.55rem;
+  }
+
+  .entete-dedans {
+    padding-top: 0.6rem;
+  }
+
+  .bande-deux,
+  .etapes,
+  .trois-colonnes,
+  .deux-colonnes,
+  .lexique,
+  .grille-exercices,
+  .pied-dedans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schema-espace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Le trait du milieu devient vertical */
+  .schema-trait {
+    width: 2px;
+    height: 2.5rem;
+  }
+
+  .chemin {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bande-voile {
+    padding: var(--espace-3);
+  }
+}
+
+@media (max-width: 560px) {
+  .choix-grille,
+  .choix-trois {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .piece.grand-ecran {
+    display: none;
+  }
+
+  /* Sur téléphone, les mots visibles se rangent tout en haut, au-dessus du titre */
+  .piece.haut-mobile {
+    --py: 3% !important;
+  }
+
+  .hero-lampe {
+    --r: 44vw;
+    padding-top: 5rem;
+  }
+
+  .c-bouton {
+    font-size: 0.75rem;
+    padding: 0.2rem;
+  }
+
+  .niveau-4 {
+    margin-left: 18%;
+  }
+
+  .niveau-3 {
+    margin-left: 12%;
+  }
+
+  .niveau-2 {
+    margin-left: 6%;
+  }
+
+  .ligne-tri {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .association {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .carte {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "centre" "b1" "b2" "b3" "b4";
+  }
+
+  .carte-centre {
+    text-align: center;
+  }
+
+  /* Sur téléphone, les deux boutons se partagent la largeur */
+  .bascule button {
+    flex: 1;
+  }
+
+  .liste-bilan li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bilan-verdict {
+    text-align: left;
+  }
+
+  .panneau-deux {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* La croix passe sur 3 colonnes : les 4C se rangent sur deux lignes */
+  .croix {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, 3.6rem);
+  }
+
+  .c-conscience {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .c-critique {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .c-communication {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .c-creativite {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .c-coeur {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .c-collaboration {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .c-corps {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  /* Le radar est réduit sur téléphone : on grossit un peu ses textes */
+  .etiquette {
+    font-size: 19px;
+  }
+
+  .graduation {
+    font-size: 14px;
+  }
+
+  .valeur {
+    font-size: 20px;
+  }
+
+  .marches {
+    gap: 0.35rem;
+  }
+
+  .marche-nom {
+    font-size: var(--taille-petite);
+  }
+
+  .marche-repere {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* La source en bas d'un encadré « À savoir » */
+.a-savoir-source {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(158, 124, 46, 0.35);
+  font-size: 0.8rem;
+  color: var(--gris);
+}
+
+/* « (facultatif) » à côté d'un titre */
+.facultatif {
+  font-weight: 400;
+  color: var(--gris);
+}
+
+
+/* Exercice 6 : la conversation avec l'IA */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: var(--espace-3);
+}
+
+.bulle {
+  max-width: 85%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--rayon);
+}
+
+.bulle-moi {
+  align-self: flex-end;
+  background: var(--marine);
+  color: #FFFFFF;
+}
+
+.bulle-ia {
+  align-self: flex-start;
+  border: 1.5px solid var(--trait);
+  background: var(--papier);
+}
+
+.bulle-auteur {
+  margin-bottom: 0.25rem;
+  font-size: var(--taille-petite);
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+/* Les descripteurs D */
+.descripteurs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espace-3);
+}
+
+.descripteur h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.05rem;
+  color: var(--marine);
+}
+
+.descripteur ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.descripteur li {
+  margin-bottom: 0.5rem;
+  font-size: var(--taille-petite);
+}
+
+/* Nos références */
+.references {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: var(--espace-3);
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--or);
+  background: var(--voile);
+}
+
+@media (max-width: 900px) {
+  .descripteurs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

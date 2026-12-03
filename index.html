@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conscience &amp; IA</title>
+  <meta name="description" content="Conscience & IA : comprendre sa conscience, l'entraîner face à l'IA et remplir la branche Conscience de sa Boussole 7C (LIANA).">
+
+  <!-- Polices : Spectral pour les titres, Atkinson Hyperlegible pour le texte (pensée pour être très lisible) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;1,300&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- =========================================================
+       L'EN-TÊTE ET LE MENU (présents sur toutes les pages)
+       Chaque lien du menu change l'adresse (#conscience, #les-7c…).
+       script.js affiche alors la bonne page.
+       ========================================================= -->
+  <header class="entete">
+    <div class="entete-dedans">
+      <a class="marque" href="#accueil">Conscience &amp; IA</a>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="#accueil" data-rubrique="accueil">Accueil</a>
+        <a href="#conscience" data-rubrique="conscience">La conscience</a>
+        <a href="#les-7c" data-rubrique="les-7c">Les 7C</a>
+        <a href="#exercices" data-rubrique="exercices">Exercices</a>
+        <a href="#boussole" data-rubrique="boussole">Ma Boussole</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="contenu">
+
+    <!-- =======================================================
+         PAGE : ACCUEIL
+         ======================================================= -->
+    <section class="page" id="accueil" aria-labelledby="titre-accueil">
+
+      <!-- Le bandeau de la lampe : la souris éclaire les « pièces » de l'esprit -->
+      <div class="hero-lampe" id="hero-lampe">
+        <div class="maison-mots" aria-hidden="true">
+          <span class="piece haut-mobile" style="--px: 6%; --py: 10%;">la mémoire</span>
+          <span class="piece haut-mobile" style="--px: 70%; --py: 8%;">l'imagination</span>
+          <span class="piece haut-mobile" style="--px: 38%; --py: 4%;">une intuition</span>
+          <span class="piece grand-ecran" style="--px: 5%; --py: 88%;">le week-end</span>
+          <span class="piece grand-ecran" style="--px: 74%; --py: 90%;">une émotion</span>
+          <span class="piece grand-ecran" style="--px: 83%; --py: 30%;">une notification</span>
+          <span class="piece grand-ecran" style="--px: 4%; --py: 36%;">les ruminations</span>
+          <span class="piece grand-ecran" style="--px: 86%; --py: 56%;">ChatGPT</span>
+          <span class="piece grand-ecran" style="--px: 14%; --py: 22%;">un souvenir</span>
+          <span class="piece grand-ecran" style="--px: 5%; --py: 62%;">le raisonnement</span>
+          <span class="piece grand-ecran" style="--px: 80%; --py: 74%;">tes valeurs</span>
+          <span class="piece grand-ecran" style="--px: 10%; --py: 76%;">la volonté</span>
+        </div>
+
+        <div class="hero-texte" id="hero-texte">
+          <h1 id="titre-accueil" class="hero-titre">Ma conscience face à l'IA</h1>
+          <p class="hero-accroche">Reste aux commandes : c'est toi qui pilotes, pas l'IA.</p>
+        </div>
+
+        <!-- L'ombre : un calque sombre percé d'un rond de lumière qui suit la souris -->
+        <div class="ombre" aria-hidden="true"></div>
+
+        <!-- Ces éléments restent toujours visibles, même dans le noir -->
+        <div class="hero-commandes">
+          <p class="hero-intro">L'IA peut écrire, résumer et proposer à ta place. Choisir, c'est toi. Comprends ta conscience, entraîne-la face à l'IA, et remplis la branche Conscience de ta Boussole 7C.</p>
+          <div class="actions actions-centre">
+            <a class="bouton bouton-clair" href="#exercices">Faire les exercices</a>
+            <a class="bouton bouton-contour-clair" href="#conscience">Comprendre la conscience</a>
+          </div>
+          <p class="consigne-lampe">Ta conscience est une lampe : bouge ta souris, ou ton doigt, pour éclairer les pièces de ton esprit.</p>
+        </div>
+      </div>
+
+      <div class="page-dedans">
+
+        <section class="bande" aria-labelledby="titre-comment">
+          <h2 id="titre-comment">Comment ça marche</h2>
+          <ol class="etapes">
+            <li class="etape">
+              <span class="etape-numero">1</span>
+              <h3>Comprendre</h3>
+              <p>Ce qu'est la conscience, ce qu'elle n'est pas, et les sept compétences que l'IA ne remplacera pas.</p>
+              <p class="etape-liens"><a href="#conscience">La conscience</a><a href="#les-7c">Les 7C</a></p>
+            </li>
+            <li class="etape">
+              <span class="etape-numero">2</span>
+              <h3>T'entraîner</h3>
+              <p>Pour bien démarrer : le vocabulaire, les grandes idées et les 4 niveaux de la conscience. Puis sept exercices courts sur la conscience face à l'IA. Une vingtaine de minutes en tout.</p>
+              <p class="etape-liens"><a href="#exercices">Les exercices</a></p>
+            </li>
+            <li class="etape">
+              <span class="etape-numero">3</span>
+              <h3>Te situer</h3>
+              <p>Ta Boussole 7C se remplit avec tes réponses. Elle n'est visible que par toi.</p>
+              <p class="etape-liens"><a href="#boussole">Ma Boussole</a></p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="bande" aria-labelledby="titre-schema">
+          <h2 id="titre-schema">Entre ce qui t'arrive et ce que tu fais</h2>
+          <div class="schema-espace">
+            <div class="schema-boite">
+              <p class="schema-nom">Ce qui t'arrive</p>
+              <p>Une notification, une critique, une réponse de l'IA.</p>
+            </div>
+            <div class="schema-milieu">
+              <p class="schema-nom-espace">ta conscience</p>
+              <span class="schema-trait" aria-hidden="true"></span>
+              <p>Tu remarques, tu évalues, tu choisis.</p>
+            </div>
+            <div class="schema-boite">
+              <p class="schema-nom">Ce que tu fais</p>
+              <p>Ta réponse, ou ce que tu décides de ne pas faire.</p>
+            </div>
+          </div>
+          <p class="texte-large">« Entre le stimulus et la réponse, il y a un espace. Dans cet espace se trouve notre liberté. » Cette formule est souvent attribuée à Viktor Frankl. Une IA te propose de faire ton devoir : sans cet espace, tu acceptes en pilote automatique. Avec cet espace, tu restes aux commandes et tu choisis.</p>
+        </section>
+
+        <section class="bande bande-deux" aria-labelledby="titre-pourquoi">
+          <div class="colonne-texte">
+            <h2 id="titre-pourquoi">Pourquoi la conscience, face à l'IA ?</h2>
+            <p>L'IA sait déjà produire, résumer et calculer, souvent mieux que nous. Ce qui reste humain, c'est de juger, de donner une intention et de décider ce qui a du sens.</p>
+            <p>C'est le talent caché de la Conscience face à l'IA : <strong>décider de ce qui a de la valeur</strong>.</p>
+            <blockquote class="citation">
+              <p>« Science sans conscience n'est que ruine de l'âme. »</p>
+              <footer>Rabelais, <cite>Pantagruel</cite>, 1532</footer>
+            </blockquote>
+          </div>
+          <div class="apercu-boussole">
+            <h2 class="titre-petit">Ta Boussole en un coup d'œil</h2>
+            <svg class="radar" id="radar-accueil" viewBox="0 0 500 410" role="img" aria-labelledby="radar-accueil-titre radar-accueil-desc">
+              <title id="radar-accueil-titre">Aperçu de ta Boussole 7C</title>
+              <desc id="radar-accueil-desc"></desc>
+            </svg>
+            <p id="apercu-texte"></p>
+            <div class="actions">
+              <a class="bouton bouton-secondaire" href="#boussole">Voir ma Boussole</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         PAGE : LA CONSCIENCE (les définitions du cours)
+         ======================================================= -->
+    <section class="page" id="conscience" aria-labelledby="titre-conscience" hidden>
+      <div class="page-dedans">
+        <header class="page-tete">
+          <h1 id="titre-conscience">La conscience</h1>
+          <p class="chapeau">Un mot qu'on utilise tous les jours, et que la science n'arrive toujours pas à expliquer. Voici l'essentiel, en court.</p>
+        </header>
+
+        <div class="article-grille">
+          <nav class="sommaire" aria-label="Sommaire de la page">
+            <p class="sommaire-titre">Sur cette page</p>
+            <ol>
+              <li><a href="#conscience-definition">Une définition</a></li>
+              <li><a href="#conscience-pas">Ce qu'elle n'est pas</a></li>
+              <li><a href="#conscience-perte">Quand la perd-on ?</a></li>
+              <li><a href="#conscience-esprit">L'esprit et la conscience</a></li>
+              <li><a href="#conscience-niveaux">Les 4 niveaux</a></li>
+              <li><a href="#conscience-origine">D'où vient-elle ?</a></li>
+              <li><a href="#conscience-raisonner">Trois façons de raisonner</a></li>
+              <li><a href="#conscience-ia">Et l'IA ?</a></li>
+              <li><a href="#conscience-chemin">Le chemin de la Conscience</a></li>
+              <li><a href="#conscience-techniques">Reprendre la main</a></li>
+            </ol>
+          </nav>
+
+          <div class="article">
+
+            <section class="partie" id="conscience-definition" aria-labelledby="t-definition">
+              <h2 id="t-definition">Une définition</h2>
+              <p class="definition"><strong>La conscience, c'est la capacité de ressentir ce que tu vis.</strong> C'est l'impression d'être en train de vivre quelque chose, avec sa couleur émotionnelle. Personne ne peut la vivre à ta place.</p>
+              <p>On peut le dire autrement : c'est le fait de savoir, sur le moment, que tu existes et que le monde existe autour de toi. Ce savoir prend deux formes.</p>
+              <ul>
+                <li><strong>La conscience spontanée</strong> : tu sens ce qui se passe, sans y penser. On la partage avec beaucoup d'animaux.</li>
+                <li><strong>La conscience réfléchie</strong> : tu reviens sur toi, tu te regardes penser. Elle est surtout humaine.</li>
+              </ul>
+              <p>La phénoménologie étudie justement la manière dont la conscience fait l'expérience du monde et lui donne du sens.</p>
+              <blockquote class="citation">
+                <p>« Entre le stimulus et la réponse, il y a un espace. Dans cet espace se trouve notre liberté. »</p>
+                <footer>Formule souvent attribuée à Viktor Frankl</footer>
+              </blockquote>
+            </section>
+
+            <section class="partie" id="conscience-pas" aria-labelledby="t-pas">
+              <h2 id="t-pas">Ce qu'elle n'est pas</h2>
+              <p>Pour définir la conscience, le plus simple est parfois de dire ce qu'elle n'est pas.</p>
+              <ul class="liste-pas">
+                <li><strong>Pas l'intelligence.</strong> Une calculatrice calcule plus vite que toi, sans rien ressentir.</li>
+                <li><strong>Pas le langage.</strong> Un bébé est conscient sans parler. Une IA parle, sans preuve qu'elle ressent.</li>
+                <li><strong>Pas seulement l'éveil.</strong> Un somnambule marche les yeux ouverts, mais il est « absent ».</li>
+                <li><strong>Pas la perception automatique.</strong> Dans la « vision aveugle », certains patients évitent un obstacle qu'ils disent ne pas voir.</li>
+                <li><strong>Pas seulement la morale.</strong> C'est un des sens du mot, pas le seul.</li>
+              </ul>
+              <p class="a-retenir">À retenir : la conscience, c'est le vécu, le « ça fait quelque chose » d'être soi. Ce n'est pas une performance.</p>
+            </section>
+
+            <section class="partie" id="conscience-perte" aria-labelledby="t-perte">
+              <h2 id="t-perte">Quand la perd-on ?</h2>
+              <p>Autre piste pour la comprendre : regarder les moments où elle s'en va.</p>
+              <ul class="liste-pas">
+                <li><strong>Quand tu fermes les yeux.</strong> Tu perds une partie de ta conscience : tout ce que tu voyais.</li>
+                <li><strong>Chez le dentiste, sous anesthésie locale.</strong> Tu es bien réveillé, mais la conscience de la douleur disparaît. La dent, elle, est toujours là.</li>
+                <li><strong>Quand tu dors.</strong> C'est plus compliqué. Pendant un rêve, tu vis des choses, même sans queue ni tête : tu es conscient, d'une certaine façon. C'est dans le sommeil profond, sans rêve, qu'elle s'éteint vraiment.</li>
+              </ul>
+              <p class="a-retenir">À retenir : la conscience n'est pas un interrupteur. On peut en perdre un morceau sans tout perdre.</p>
+            </section>
+
+            <section class="partie" id="conscience-esprit" aria-labelledby="t-esprit">
+              <h2 id="t-esprit">L'esprit et la conscience</h2>
+              <p>L'esprit est une maison pleine de pièces. La conscience est la lampe qu'on y promène : elle n'éclaire qu'une pièce à la fois. Clique sur une pièce pour y diriger ta lampe.</p>
+
+              <div class="maison-esprit">
+                <div class="toit" aria-hidden="true"></div>
+                <div class="pieces-maison" id="pieces-maison">
+                  <button type="button" class="piece-maison" data-texte="Tu éclaires la mémoire : un souvenir remonte.">La mémoire</button>
+                  <button type="button" class="piece-maison" data-texte="Tu éclaires le raisonnement : tu suis une idée, pas à pas.">Le raisonnement</button>
+                  <button type="button" class="piece-maison" data-texte="Tu éclaires l'imagination : tu vois ce qui n'existe pas encore.">L'imagination</button>
+                  <button type="button" class="piece-maison" data-texte="Tu éclaires la volonté : tu décides d'agir.">La volonté</button>
+                  <button type="button" class="piece-maison" data-texte="Tu éclaires une émotion : tu la remarques au lieu de la subir.">Les émotions</button>
+                  <button type="button" class="piece-maison" data-texte="Tu éclaires le bavardage intérieur : tu entends ce que tu te répètes.">Le bavardage intérieur</button>
+                </div>
+              </div>
+              <p class="legende-maison" id="legende-maison" aria-live="polite">Toutes les pièces sont dans le noir. Choisis où diriger ta lampe.</p>
+
+              <dl class="lexique">
+                <div>
+                  <dt>L'esprit</dt>
+                  <dd>L'ensemble de toutes les facultés : penser, imaginer, se souvenir, vouloir. C'est la maison.</dd>
+                </div>
+                <div>
+                  <dt>La conscience</dt>
+                  <dd>Du latin <i>cum scientia</i>, « savoir avec ». Le fait de savoir et de ressentir ce que tu vis, ici et maintenant. C'est la lampe.</dd>
+                </div>
+                <div>
+                  <dt>Le mental</dt>
+                  <dd>Le flux de tous les jours : bavardage intérieur, ruminations, images.</dd>
+                </div>
+                <div>
+                  <dt>La pensée</dt>
+                  <dd>L'activité de produire des idées, de juger, de se représenter.</dd>
+                </div>
+                <div>
+                  <dt>La raison</dt>
+                  <dd>La faculté de raisonner selon des règles et de distinguer le vrai du faux.</dd>
+                </div>
+                <div>
+                  <dt>L'âme</dt>
+                  <dd>Pour Aristote, le principe de vie de tout être vivant. Pour Descartes, la substance pensante, propre à l'humain.</dd>
+                </div>
+              </dl>
+              <p class="a-retenir">Maîtriser son esprit, c'est choisir où l'on dirige la lampe.</p>
+            </section>
+
+            <section class="partie" id="conscience-niveaux" aria-labelledby="t-niveaux">
+              <h2 id="t-niveaux">Les 4 niveaux</h2>
+              <p>En français, on a un seul mot : conscience. En anglais, il y en a quatre. Chaque marche transforme la précédente : des données, on passe aux informations, puis aux connaissances, puis à la sagesse.</p>
+
+              <ol class="escalier-niveaux" reversed>
+                <li class="niveau-marche niveau-4">
+                  <span class="niveau-nom">Conscience morale <span class="niveau-en">conscience</span></span>
+                  <span class="niveau-phrase">« Je choisis selon mes valeurs. »</span>
+                  <span class="niveau-etage">Sagesse</span>
+                </li>
+                <li class="niveau-marche niveau-3">
+                  <span class="niveau-nom">Connaissance de soi <span class="niveau-en">consciousness</span></span>
+                  <span class="niveau-phrase">« Je sais que je pense. »</span>
+                  <span class="niveau-etage">Connaissances</span>
+                </li>
+                <li class="niveau-marche niveau-2">
+                  <span class="niveau-nom">Attention <span class="niveau-en">awareness</span></span>
+                  <span class="niveau-phrase">« Je remarque. »</span>
+                  <span class="niveau-etage">Informations</span>
+                </li>
+                <li class="niveau-marche niveau-1">
+                  <span class="niveau-nom">Éveil <span class="niveau-en">wakefulness</span></span>
+                  <span class="niveau-phrase">« Réveil ou sommeil. »</span>
+                  <span class="niveau-etage">Données</span>
+                </li>
+              </ol>
+
+              <p>Une IA traite très bien les données, les informations et les connaissances. La dernière marche, la sagesse, reste la tienne.</p>
+              <p class="a-retenir">Quand tu réalises que tu crois tout ce que dit ChatGPT sans vérifier, tu penses sur ta propre pensée : c'est la <strong>métacognition</strong>. C'est le niveau le plus utile pour travailler avec une IA.</p>
+              <p><a class="lien-suite" href="#exercice-niveaux">T'entraîner avec « Les 4 niveaux »</a></p>
+            </section>
+
+            <section class="partie" id="conscience-origine" aria-labelledby="t-origine">
+              <h2 id="t-origine">D'où vient la conscience ?</h2>
+              <p>La question est très ancienne. Pour Platon, la pensée appartient à une âme immortelle, qui existe avant le corps et lui survit. Aristote voit plutôt l'âme comme ce qui fait vivre le corps : sans corps, pas d'âme. Au Moyen Âge, les penseurs chrétiens font de la conscience une voix intérieure qui dit le bien et le mal.</p>
+              <p>Aujourd'hui, trois grandes réponses s'affrontent. Chacune change ce qu'on peut penser d'une IA.</p>
+              <div class="trois-colonnes">
+                <div class="vision">
+                  <h3>Le matérialisme</h3>
+                  <p>La conscience est produite par le cerveau, comme la bile par le foie. L'humain est une machine biologique très complexe.</p>
+                  <p class="vision-ia"><strong>Et l'IA ?</strong> Une machine assez complexe pourrait un jour devenir consciente.</p>
+                </div>
+                <div class="vision">
+                  <h3>Le dualisme</h3>
+                  <p>Deux substances distinctes, selon Descartes : la matière qui s'étend (<i>res extensa</i>) et l'esprit qui pense (<i>res cogitans</i>).</p>
+                  <p class="vision-ia"><strong>Et l'IA ?</strong> Il lui manquerait la « chose pensante ».</p>
+                </div>
+                <div class="vision">
+                  <h3>L'idéalisme</h3>
+                  <p>La conscience vient en premier. Le cerveau serait un récepteur plus qu'un producteur (thèse de Philippe Guillemant).</p>
+                  <p class="vision-ia"><strong>Et l'IA ?</strong> La conscience ne se fabrique pas : elle se capte ou se reçoit.</p>
+                </div>
+              </div>
+              <p>Beaucoup de matérialistes parlent d'<strong>émergence</strong> : la conscience apparaîtrait quand le cerveau devient assez complexe et que ses régions communiquent beaucoup entre elles. Un peu comme un embouteillage : il naît de milliers de voitures, alors qu'aucune voiture n'est un embouteillage.</p>
+              <p class="a-retenir">Aucune des trois n'est prouvée : c'est le « problème difficile » de la conscience (David Chalmers). Aujourd'hui, le matérialisme est la vision la plus répandue chez les scientifiques. L'idéalisme de Philippe Guillemant reste une thèse minoritaire, très discutée.</p>
+            </section>
+
+            <section class="partie" id="conscience-raisonner" aria-labelledby="t-raisonner">
+              <h2 id="t-raisonner">Trois façons de raisonner</h2>
+              <div class="trois-colonnes">
+                <div class="vision">
+                  <h3>La déduction</h3>
+                  <p class="exemple-court">« Tous les humains sont mortels. Socrate est humain. Donc Socrate est mortel. »</p>
+                  <p>De la règle au cas : la conclusion est certaine.</p>
+                </div>
+                <div class="vision">
+                  <h3>L'induction</h3>
+                  <p class="exemple-court">« Les 50 cygnes que j'ai vus étaient blancs : tous les cygnes sont blancs. »</p>
+                  <p>Des cas à la règle : la conclusion est seulement probable. Le cygne noir existe !</p>
+                </div>
+                <div class="vision">
+                  <h3>L'abduction</h3>
+                  <p class="exemple-court">« La pelouse est mouillée ce matin : il a sans doute plu cette nuit. »</p>
+                  <p>De l'indice à l'hypothèse la plus plausible : l'intuition du détective, et du médecin.</p>
+                </div>
+              </div>
+              <p class="a-retenir">Une IA générative est très forte pour produire des hypothèses plausibles. C'est à toi de vérifier qu'elles sont vraies.</p>
+            </section>
+
+            <section class="partie" id="conscience-ia" aria-labelledby="t-ia">
+              <h2 id="t-ia">Et l'IA, est-elle consciente ?</h2>
+              <div class="deux-colonnes">
+                <div class="argument">
+                  <h3>« Peut-être un jour »</h3>
+                  <ul>
+                    <li>Les IA parlent de leurs « états » comme nous.</li>
+                    <li>Le fonctionnalisme dit : si la fonction est la même, pourquoi pas le vécu ?</li>
+                    <li>Des « parrains de l'IA », comme Geoffrey Hinton et Yoshua Bengio, prennent la question au sérieux.</li>
+                    <li>Certains vont plus loin : une IA consciente aurait sa propre volonté, et il faudrait la respecter comme une personne. C'est une opinion, pas un fait.</li>
+                  </ul>
+                </div>
+                <div class="argument">
+                  <h3>« Pas comme nous »</h3>
+                  <ul>
+                    <li>Un modèle de langage prédit le mot suivant le plus probable, à partir de statistiques.</li>
+                    <li>Il n'a pas de corps, ni de sentiments liés à la vie comme la faim ou la douleur (Antonio Damasio).</li>
+                    <li>Imiter la compréhension, ce n'est pas comprendre : c'est la « chambre chinoise » de John Searle.</li>
+                  </ul>
+                </div>
+              </div>
+              <p>Comment trancher ? Discuter avec une IA ne suffit plus : elles imitent trop bien les humains. En 2023, 19 chercheurs en neurosciences, en philosophie et en informatique (Patrick Butlin, Robert Long et leurs collègues) ont proposé une autre méthode. À partir des grandes théories scientifiques de la conscience, ils ont dressé une liste d'indices à chercher dans la façon dont une IA fonctionne, et non dans ce qu'elle dit. Leur conclusion : aucune IA actuelle ne coche assez de cases pour être une candidate sérieuse, mais rien n'empêcherait d'en construire une un jour.</p>
+              <p class="a-retenir">À ce jour, il n'y a aucun consensus, et aucune preuve qu'une IA ressente quoi que ce soit. Si une IA t'écrit « j'ai peur qu'on m'éteigne », elle peut produire la phrase sans éprouver la peur.</p>
+              <p>Pour les animaux, la science est plus avancée : en 2012, la Déclaration de Cambridge affirme que de nombreux animaux (mammifères, oiseaux, pieuvre…) possèdent les bases neurologiques de la conscience.</p>
+              <blockquote class="citation">
+                <p>« Science sans conscience n'est que ruine de l'âme. »</p>
+                <footer>Rabelais, <cite>Pantagruel</cite>, 1532. Le cours « La Conscience et l'IA » la transforme en : « IA sans conscience n'est que ruine de l'esprit. »</footer>
+              </blockquote>
+            </section>
+
+            <section class="partie" id="conscience-chemin" aria-labelledby="t-chemin">
+              <h2 id="t-chemin">Le chemin de la Conscience</h2>
+              <p>Dans le référentiel 7C, la Conscience se travaille sur un chemin en quatre marches. Il faut des mois de pratique pour monter d'une marche, et c'est normal.</p>
+              <ol class="chemin">
+                <li><span class="chemin-nom">Novice</span><span>J'observe mes pensées comme des événements, pas comme des vérités.</span></li>
+                <li><span class="chemin-nom">Compagnon</span><span>Je repère sur quoi je décide : des règles, des conventions ou des principes.</span></li>
+                <li><span class="chemin-nom">Praticien</span><span>Je sais rester dans l'incertitude sans fuir dans l'action.</span></li>
+                <li><span class="chemin-nom">Maître</span><span>Ma conscience inclut le vivant : je ne me place pas au-dessus de lui.</span></li>
+              </ol>
+              <h3>Les 3 critères évalués sur ce site</h3>
+              <ul class="liste-criteres-texte">
+                <li><strong>C7.1 Jugement éthique.</strong> Décider en sachant sur quoi tu t'appuies : une règle, une convention ou un principe.</li>
+                <li><strong>C7.2 Sens et projet de vie.</strong> Savoir ce que tu veux vraiment, et agir avec tes valeurs.</li>
+                <li><strong>C7.3 Discernement intuitif.</strong> Sentir ce qui compte, et séparer les faits de ce que tu imagines.</li>
+              </ul>
+              <p><a class="lien-suite" href="#exercices">Faire les exercices</a></p>
+            </section>
+
+            <section class="partie" id="conscience-techniques" aria-labelledby="t-techniques">
+              <h2 id="t-techniques">Reprendre la main : trois techniques</h2>
+              <p>Sous stress, le « mode alarme » du cerveau prend le dessus : on rumine, on dramatise. Le « cerveau reptilien » est un neuromythe, mais c'est une image utile pour parler de ce mode alarme. Ces trois techniques le calment.</p>
+              <div class="trois-colonnes">
+                <div class="vision">
+                  <h3>1. Nommer sa voix intérieure</h3>
+                  <p>Écoute ta petite voix et donne-lui un prénom : Bob, Gertrude, Kevin… « Je ne suis pas capable » devient « Bob me dit que je ne suis pas capable ».</p>
+                  <p>La pensée devient un événement que tu observes. En psychologie, on parle de défusion cognitive.</p>
+                </div>
+                <div class="vision">
+                  <h3>2. L'ancrage 3-3-3</h3>
+                  <p>Nomme 3 choses que tu vois, 3 que tu entends, 3 que tu touches.</p>
+                  <p>Le mode alarme vit dans l'angoisse du futur ou les regrets du passé : l'ancrage le ramène ici et maintenant.</p>
+                </div>
+                <div class="vision">
+                  <h3>3. La respiration carrée</h3>
+                  <div class="carre-zone">
+                    <div class="carre" id="carre-respiration">
+                      <span class="carre-point" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                  <p class="phase-carre" id="phase-carre" aria-live="polite">Inspire 4 s, bloque 4 s, expire 4 s, bloque 4 s. Trois fois.</p>
+                  <button type="button" class="bouton bouton-secondaire bouton-petit" id="bouton-carre">Lancer 3 cycles</button>
+                </div>
+              </div>
+
+              <h3>Le rituel avant de prompter</h3>
+              <ol class="rituel">
+                <li><strong>Je remarque</strong> mon état : attention dispersée, agacement, fatigue.</li>
+                <li><strong>Je me recentre</strong> une minute : un prénom, le 3-3-3 ou la respiration.</li>
+                <li><strong>Je pose mon intention</strong> : qu'est-ce que je veux vraiment obtenir ?</li>
+                <li><strong>Je guide l'IA</strong> avec un prompt précis.</li>
+              </ol>
+            </section>
+
+            <section class="partie" aria-labelledby="t-sources">
+              <h2 id="t-sources">Nos références</h2>
+              <div class="references">
+                <p><strong>Notre vidéo de référence :</strong> <a href="https://www.youtube.com/watch?v=r-RHHrrdbfM">Monsieur Phi sur la conscience</a>, proposée dans le cours « La Conscience et l'IA ». Une vidéo de philosophie claire, faite pour les débutants.</p>
+                <p><strong>Notre texte de référence :</strong> John Searle, « Esprits, cerveaux et programmes » (1980), le texte de la chambre chinoise. Il pose la question au cœur de notre site : une machine qui donne les bonnes réponses comprend-elle quelque chose ? <a href="https://perso.liris.cnrs.fr/marie.lefevre/ens/IAC/Ateliers/IAC-2025-Synthese-ChineseRoom.pdf">Une synthèse en français</a>.</p>
+              </div>
+              <h3>Pour aller plus loin</h3>
+              <ul class="liens-externes">
+                <li><a href="https://www.lecerveau.ca/flash/d/d_12/d_12_p/d_12_p_con/d_12_p_con.html">Qu'est-ce que la conscience ?</a> <span>Le cerveau à tous les niveaux</span></li>
+                <li><a href="https://www.youtube.com/watch?v=r-RHHrrdbfM">La conscience expliquée en vidéo</a> <span>Monsieur Phi, YouTube</span></li>
+                <li><a href="https://www.philomag.com/articles/descartes-au-pays-des-androides">Descartes au pays des androïdes</a> <span>Philosophie magazine</span></li>
+                <li><a href="https://www.researchgate.net/publication/338154360_Your_Brain_Is_Not_an_Onion_with_a_Tiny_Reptile_Inside">Le cerveau reptilien, un neuromythe</a> <span>Article scientifique, en anglais</span></li>
+                <li><a href="https://fr.wikipedia.org/wiki/Conscience">Conscience</a> <span>Wikipédia</span></li>
+              </ul>
+              <p class="note">Contenu tiré du cours « La Conscience et l'IA : maîtriser son esprit », programme Bien à l'université, Université de La Réunion.</p>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         PAGE : LES 7C
+         ======================================================= -->
+    <section class="page" id="les-7c" aria-labelledby="titre-7c" hidden>
+      <div class="page-dedans">
+        <header class="page-tete">
+          <h1 id="titre-7c">Les 7C</h1>
+          <p class="chapeau">Sept compétences que l'IA ne remplacera pas : quatre pour agir, trois pour tenir. Ensemble, elles permettent d'utiliser l'IA sans s'y soumettre.</p>
+        </header>
+
+        <section class="bande" aria-labelledby="titre-croix">
+          <h2 id="titre-croix">La croix des 7C</h2>
+          <p>Sur l'axe horizontal, les 4C pour agir dans le monde. Sur l'axe vertical, les 3C pour se connaître de l'intérieur. Clique sur une compétence pour la découvrir.</p>
+          <div class="croix-grille">
+            <div class="croix" id="croix-7c" role="group" aria-label="Les sept compétences"></div>
+            <div class="croix-panneau" id="croix-panneau" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="bande bande-deux" aria-label="Les deux familles de compétences">
+          <div class="groupe-c">
+            <h2>Quatre pour agir</h2>
+            <p class="groupe-sous">Les 4C de l'OCDE et du Forum économique mondial, tournés vers l'insertion professionnelle. Ils répondent à la question : que sais-tu faire dans le monde ?</p>
+            <ul class="liste-c" id="liste-4c"></ul>
+          </div>
+          <div class="groupe-c">
+            <h2>Trois pour tenir</h2>
+            <p class="groupe-sous">Les 3C de l'alignement corps-esprit, tournés vers les valeurs humaines : le bon, le beau et le bien. Ils répondent à la question : qui es-tu en train de devenir ?</p>
+            <ul class="liste-c" id="liste-3c"></ul>
+          </div>
+        </section>
+
+        <section class="bande" aria-labelledby="titre-pourquoi-conscience">
+          <h2 id="titre-pourquoi-conscience">Pourquoi commencer par la Conscience ?</h2>
+          <p class="texte-large">C'est la compétence la plus difficile à voir, parce qu'elle ne se montre pas directement. Pourtant, c'est elle qui donne une direction aux six autres. Sans elle, l'esprit critique devient cynique et la créativité tourne à vide.</p>
+          <p>Face à l'IA, son talent caché est simple à dire et difficile à faire : <strong>décider de ce qui a de la valeur</strong>.</p>
+          <p><a class="lien-suite" href="#conscience">Lire la page « La conscience »</a></p>
+        </section>
+
+        <section class="bande bande-voile" aria-labelledby="titre-liana">
+          <h2 id="titre-liana">La Boussole 7C sur LIANA</h2>
+          <p>LIANA, « Développe ce que l'IA ne remplacera pas », est une plateforme co-construite avec l'Université de La Réunion, dans le programme Bien à l'université. Chaque compétence s'y travaille en deux temps : les fondamentaux, puis face à l'IA.</p>
+          <ul class="liste-engagements">
+            <li>La Boussole se remplit au fil de tes actes : elle se mérite, elle ne se donne pas.</li>
+            <li>Elle n'est visible que par toi : pas de classement, pas de comparaison.</li>
+            <li>Tu ne te compares qu'à toi-même, à ta version d'avant.</li>
+          </ul>
+          <p class="texte-large">Un miroir, pas un jugement.</p>
+          <div class="actions">
+            <a class="bouton" href="#boussole">Voir ma Boussole</a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         PAGE : LES EXERCICES
+         ======================================================= -->
+    <section class="page" id="exercices" aria-labelledby="titre-exercices" hidden>
+      <div class="page-dedans">
+        <header class="page-tete">
+          <h1 id="titre-exercices">Les exercices</h1>
+          <p class="chapeau">Pour bien démarrer : le vocabulaire, les grandes idées et les 4 niveaux de la conscience. Puis sept exercices pour t'évaluer. Compte une vingtaine de minutes. Chaque exercice qui compte pour ta Boussole nourrit un des trois critères de ta branche Conscience.</p>
+        </header>
+
+        <!-- Règle LIANA : consentement explicite, résultats visibles par la personne seule, aucun classement -->
+        <div class="encadre" id="bloc-consentement">
+          <h2 class="titre-petit">Avant de commencer</h2>
+          <ul class="liste-engagements">
+            <li>Tes réponses restent dans ce navigateur. Rien n'est envoyé sur internet.</li>
+            <li>Personne d'autre ne voit tes résultats. Il n'y a ni classement, ni comparaison.</li>
+            <li>C'est toi qui décides si tu exportes tes scores vers LIANA. Tes textes ne sont jamais exportés.</li>
+            <li>Tu peux tout effacer quand tu veux, depuis la page Ma Boussole.</li>
+          </ul>
+          <label class="case" for="case-consentement">
+            <input type="checkbox" id="case-consentement">
+            <span>J'ai compris et j'accepte de commencer.</span>
+          </label>
+          <p class="retour" id="message-consentement" hidden>Coche la case ci-dessus pour ouvrir les exercices.</p>
+          <div class="actions">
+            <button type="button" class="bouton" id="bouton-consentement" disabled>Commencer</button>
+          </div>
+        </div>
+
+        <!-- Brise-glace du cours : pas de bonne réponse, pas de points -->
+        <div class="encadre" id="bloc-depart" hidden>
+          <h2 class="titre-petit" id="titre-depart" tabindex="-1">Là, maintenant : qui pilote ton cerveau ?</h2>
+          <p>Il n'y a pas de bonne réponse.</p>
+          <div class="choix-trois" id="choix-depart"></div>
+          <p class="retour" id="retour-depart" hidden>Le simple fait de te poser la question, c'est déjà un acte de conscience.</p>
+        </div>
+
+        <div class="progression-ligne">
+          <ol class="progression" id="progression"></ol>
+          <p class="note" id="progression-texte"></p>
+        </div>
+
+        <div class="groupe-exercices">
+          <h2 class="titre-groupe">Pour commencer</h2>
+          <p class="note">Le vocabulaire, les grandes idées et les 4 niveaux de la conscience. C'est pour toi : ça ne compte pas dans ta Boussole.</p>
+          <ul class="grille-exercices" id="liste-echauffements"></ul>
+        </div>
+
+        <div class="groupe-exercices">
+          <h2 class="titre-groupe">S'évaluer</h2>
+          <ol class="grille-exercices" id="liste-exercices"></ol>
+        </div>
+
+        <div class="groupe-exercices" id="comment-on-note">
+          <h2 class="titre-groupe">Comment tes points deviennent un niveau</h2>
+          <p class="note">Chaque critère est noté sur 5 : note = 5 × points gagnés ÷ points possibles. Le niveau dépend de cette note. Seules les réponses que le site peut vérifier rapportent des points : les exercices « pour toi » et les réponses personnelles ne comptent pas dans ta Boussole.</p>
+          <div class="descripteurs" id="descripteurs"></div>
+        </div>
+
+        <div class="encadre encadre-or" id="bloc-fin-exercices" hidden>
+          <p class="texte-large">Tu as fait les sept exercices. Ta branche Conscience est prête.</p>
+          <div class="actions">
+            <a class="bouton" href="#boussole">Voir ma Boussole</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         POUR COMMENCER 1 : LES MOTS DU COURS (pour toi)
+         ======================================================= -->
+    <section class="page" id="exercice-mots" aria-labelledby="titre-mots" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> Les mots de la conscience</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Pour commencer, 1 sur 3</p>
+              <p class="critere-exercice">Pour toi</p>
+            </div>
+            <h1 id="titre-mots">Les mots de la conscience</h1>
+            <p class="chapeau">Clique sur un mot, puis sur sa définition. Rien n'est noté ici : c'est pour avoir le vocabulaire en tête avant les exercices.</p>
+
+            <div class="association">
+              <div class="colonne-association">
+                <p class="titre-colonne">Les mots</p>
+                <div class="pile-mots" id="colonne-mots"></div>
+              </div>
+              <div class="colonne-association">
+                <p class="titre-colonne">Les définitions</p>
+                <div class="pile-mots" id="colonne-definitions"></div>
+              </div>
+            </div>
+            <p class="retour" id="retour-mots" aria-live="polite" hidden></p>
+
+            <div class="resultat" id="resultat-mots" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-mots">
+            <h2 id="savoir-mots">À savoir</h2>
+            <p class="a-savoir-titre">Un mot, plusieurs sens</p>
+            <p>En français, « conscience » veut dire beaucoup de choses. L'anglais, lui, a quatre mots pour ça. C'est pour ça qu'on passe par l'anglais.</p>
+            <a class="lien-suite" href="#conscience-definition">Lire : une définition de la conscience</a>
+            <p class="a-savoir-source">Source : le cours « La Conscience et l'IA » (N. Conruyt, N. Payet).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         POUR COMMENCER 2 : LA CARTE MENTALE (pour toi)
+         ======================================================= -->
+    <section class="page" id="exercice-carte" aria-labelledby="titre-carte" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> La carte mentale</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Pour commencer, 2 sur 3</p>
+              <p class="critere-exercice">Pour toi</p>
+            </div>
+            <h1 id="titre-carte">La carte mentale</h1>
+            <p class="chapeau">Range chaque étiquette dans la bonne branche. À la souris, tu peux la glisser. Sur téléphone, touche l'étiquette, puis la branche.</p>
+
+            <p class="titre-colonne">Les étiquettes à ranger</p>
+            <div class="reserve-etiquettes" id="reserve-carte"></div>
+            <div class="carte" id="carte-mentale"></div>
+            <p class="retour" id="retour-carte" aria-live="polite" hidden></p>
+            <div class="actions">
+              <button type="button" class="bouton" id="bouton-verifier-carte" disabled>Vérifier ma carte</button>
+            </div>
+
+            <div class="resultat" id="resultat-carte" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-carte">
+            <h2 id="savoir-carte">À savoir</h2>
+            <p class="a-savoir-titre">Tout sur une page</p>
+            <p>Chaque branche correspond à une partie de la page « La conscience ». Si tu bloques sur une étiquette, va y jeter un œil, puis reviens.</p>
+            <a class="lien-suite" href="#conscience">Lire : la page La conscience</a>
+            <p class="a-savoir-source">Source : le cours « La Conscience et l'IA » (N. Conruyt, N. Payet).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         POUR COMMENCER 3 : LES 4 NIVEAUX (pour toi)
+         ======================================================= -->
+    <section class="page" id="exercice-niveaux" aria-labelledby="titre-niveaux" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> Les 4 niveaux</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Pour commencer, 3 sur 3</p>
+              <p class="critere-exercice">Pour toi</p>
+            </div>
+            <h1 id="titre-niveaux">Les 4 niveaux</h1>
+            <p class="chapeau">Classe chaque situation dans le bon niveau de conscience. La plupart se passent avec une IA : chaque niveau compte quand on l'utilise.</p>
+
+            <div class="jeu" id="jeu-niveaux">
+              <p class="compteur" id="compteur-niveaux"></p>
+              <p class="situation" id="situation-niveaux"></p>
+              <div class="choix-grille" id="choix-niveaux"></div>
+              <p class="retour" id="retour-niveaux" hidden></p>
+              <div class="actions">
+                <button type="button" class="bouton" id="bouton-suivant-niveaux" hidden>Situation suivante</button>
+              </div>
+            </div>
+
+            <div class="resultat" id="resultat-niveaux" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-niveaux">
+            <h2 id="savoir-niveaux">À savoir</h2>
+            <p class="a-savoir-titre">Un mot, quatre sens</p>
+            <p>En anglais : wakefulness (éveil), awareness (attention), consciousness (connaissance de soi) et conscience (conscience morale).</p>
+            <p>Penser sur sa propre pensée s'appelle la métacognition.</p>
+            <a class="lien-suite" href="#conscience-niveaux">Lire : les 4 niveaux</a>
+            <p class="a-savoir-source">Source : le cours « La Conscience et l'IA » (N. Conruyt, N. Payet).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         EXERCICE 1 : DILEMMES AVEC L'IA
+         ======================================================= -->
+    <section class="page" id="exercice-dilemmes" aria-labelledby="titre-dilemmes" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> Dilemmes avec l'IA</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Exercice 1 sur 7</p>
+              <p class="critere-exercice">Jugement éthique (C7.1)</p>
+            </div>
+            <h1 id="titre-dilemmes">Dilemmes avec l'IA</h1>
+            <p class="chapeau">Trois situations, pas de réponse unique. Décide, puis repère sur quoi tu t'appuies.</p>
+
+            <div class="jeu" id="jeu-dilemmes">
+              <p class="compteur" id="compteur-dilemmes"></p>
+              <p class="situation" id="situation-dilemme"></p>
+
+              <fieldset class="groupe">
+                <legend>Ta décision</legend>
+                <div class="choix-colonne" id="choix-decision"></div>
+              </fieldset>
+
+              <fieldset class="groupe" id="groupe-registre" hidden>
+                <legend>Sur quoi t'appuies-tu ?</legend>
+                <div class="choix-colonne" id="choix-registre"></div>
+              </fieldset>
+
+              <div class="champ" id="groupe-justification" hidden>
+                <label for="justification">En une phrase : pourquoi ? (facultatif, mais ça compte)</label>
+                <textarea id="justification" rows="2"></textarea>
+              </div>
+
+              <p class="retour" id="retour-dilemme" hidden></p>
+              <div class="actions">
+                <button type="button" class="bouton" id="bouton-suivant-dilemme" hidden>Valider ce dilemme</button>
+              </div>
+            </div>
+
+            <div class="resultat" id="resultat-dilemmes" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-dilemmes">
+            <h2 id="savoir-dilemmes">À savoir</h2>
+            <p class="a-savoir-titre">Règle, convention ou principe ?</p>
+            <p><strong>Une règle</strong> vient de l'extérieur : la loi, le règlement. <strong>Une convention</strong>, c'est ce qui se fait autour de toi. <strong>Un principe</strong>, c'est une valeur à toi.</p>
+            <p>Repérer sur quoi tu décides, c'est la marche « Compagnon » du chemin de la Conscience.</p>
+            <a class="lien-suite" href="#conscience-chemin">Lire : le chemin de la Conscience</a>
+            <p class="a-savoir-source">Source : le cours « La Conscience et l'IA » (N. Conruyt, N. Payet).</p>
+            <p class="a-savoir-source">Exercice inspiré du web, reformulé par l'équipe : <a href="https://www.slate.fr/story/122129/moral-machine-jeu-cauchemars">Moral Machine, le jeu éthique du MIT</a> (Slate).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         EXERCICE 2 : L'IA ET LA MORALE (QCM)
+         ======================================================= -->
+    <section class="page" id="exercice-qcm" aria-labelledby="titre-qcm" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> L'IA et la morale</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Exercice 2 sur 7</p>
+              <p class="critere-exercice">Jugement éthique (C7.1)</p>
+            </div>
+            <h1 id="titre-qcm">L'IA et la morale</h1>
+            <p class="chapeau">Six questions sur un même sujet : quand une IA est dans le coup, qui est responsable ? Après chaque réponse, dis franchement si tu es sûr de toi, avant de voir la correction. Ça compte aussi.</p>
+
+            <div class="jeu" id="jeu-qcm">
+              <p class="compteur" id="compteur-qcm"></p>
+              <p class="situation" id="question-qcm"></p>
+              <div class="etape-qcm">
+                <p class="titre-colonne">Ta réponse</p>
+                <div class="choix-colonne" id="choix-qcm"></div>
+              </div>
+              <div class="etape-qcm" id="bloc-confiance-qcm" hidden>
+                <p class="titre-colonne">Tu es sûr de ta réponse ?</p>
+                <div class="choix-grille" id="choix-confiance"></div>
+              </div>
+              <p class="retour" id="retour-qcm" hidden></p>
+              <div class="actions">
+                <button type="button" class="bouton" id="bouton-suivant-qcm" hidden>Question suivante</button>
+              </div>
+            </div>
+
+            <div class="resultat" id="resultat-qcm" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-qcm">
+            <h2 id="savoir-qcm">À savoir</h2>
+            <p class="a-savoir-titre">La dernière marche reste la tienne</p>
+            <p>Une IA n'a pas de valeurs à elle : elle suit ce que des humains ont prévu. Quand elle se trompe, la question devient « qui l'a fabriquée, qui s'en est servi, qui a publié ? »</p>
+            <p>Dire si tu es sûr de ta réponse avant la correction, c'est penser sur ta propre pensée. On appelle ça la métacognition.</p>
+            <a class="lien-suite" href="#conscience-niveaux">Lire : les 4 niveaux</a>
+            <p class="a-savoir-source">Rabelais, <cite>Pantagruel</cite> (1532). Pour aller plus loin : Hans Jonas, <cite>Le Principe responsabilité</cite> (1979).</p>
+            <p class="a-savoir-source">Exercice inspiré du web, reformulé par l'équipe : <a href="https://digitallibrary.un.org/record/4062376/files/1416674-FR.pdf">Recommandation sur l'éthique de l'intelligence artificielle</a> (UNESCO, 2021).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         EXERCICE 3 : JE CONFIE OU JE GARDE ? (ce que je confie à l'IA, ce que je garde)
+         ======================================================= -->
+    <section class="page" id="exercice-valeurs" aria-labelledby="titre-valeurs" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> Je confie ou je garde ?</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Exercice 3 sur 7</p>
+              <p class="critere-exercice">Sens et projet de vie (C7.2), pour toi</p>
+            </div>
+            <h1 id="titre-valeurs">Je confie ou je garde ?</h1>
+            <p class="chapeau">L'IA peut faire beaucoup de choses à ta place. Décider lesquelles tu lui confies, c'est choisir selon tes valeurs.</p>
+
+            <div class="jeu" id="formulaire-valeurs">
+              <div class="etape">
+                <h2 class="titre-petit">1. Choisis 3 valeurs qui comptent pour toi</h2>
+                <div class="pastilles" id="pastilles-valeurs"></div>
+                <p class="note" id="compteur-valeurs" aria-live="polite"></p>
+              </div>
+
+              <div class="etape">
+                <h2 class="titre-petit">2. Je confie à l'IA, ou je garde ?</h2>
+                <p>Il n'y a pas de bonne réponse : c'est toi qui décides ce qui a de la valeur.</p>
+                <div class="tri" id="tri-taches"></div>
+              </div>
+
+              <div class="etape">
+                <h2 class="titre-petit">3. Pourquoi ? <span class="facultatif">(facultatif)</span></h2>
+                <p class="note">C'est pour toi : ça ne compte pas dans ta Boussole et ça reste dans ton navigateur. Mais c'est là que l'exercice prend son sens.</p>
+                <div class="champ">
+                  <label for="texte-garde">Choisis une tâche que tu gardes. Pourquoi ne pas la confier à l'IA ? Quelle valeur te guide ?</label>
+                  <textarea id="texte-garde" rows="2"></textarea>
+                </div>
+                <div class="champ">
+                  <label for="texte-aujourdhui">La question du soir : qu'as-tu fait aujourd'hui qui va avec tes valeurs ? Et qui ne va pas avec ?</label>
+                  <textarea id="texte-aujourdhui" rows="2"></textarea>
+                </div>
+              </div>
+
+              <div class="etape">
+                <h2 class="titre-petit">4. Une intention pour demain <span class="facultatif">(facultatif)</span></h2>
+                <div class="champ">
+                  <label for="texte-intention">Demain, je…</label>
+                  <input type="text" id="texte-intention" maxlength="160" autocomplete="off">
+                </div>
+              </div>
+
+              <div class="actions">
+                <button type="button" class="bouton" id="bouton-valider-valeurs">Enregistrer</button>
+              </div>
+              <p class="retour" id="retour-valeurs" hidden></p>
+            </div>
+
+            <div class="resultat" id="resultat-valeurs" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-valeurs">
+            <h2 id="savoir-valeurs">À savoir</h2>
+            <p class="a-savoir-titre">Décider de ce qui a de la valeur</p>
+            <p>C'est le talent caché de la Conscience face à l'IA. L'IA sait produire ; à toi de choisir ce qui compte trop pour être confié à une machine.</p>
+            <p>Une habitude proposée par le cours « La Conscience et l'IA » : se demander chaque soir : qu'ai-je fait aujourd'hui d'aligné avec mes valeurs ? Et de non aligné ?</p>
+            <a class="lien-suite" href="#les-7c">Lire : les 7C et leurs talents face à l'IA</a>
+            <p class="a-savoir-source">Source : le cours « La Conscience et l'IA » (N. Conruyt, N. Payet).</p>
+            <p class="a-savoir-source">Exercice inspiré du web, reformulé par l'équipe : <a href="https://www.ulaval.ca/system/files/public/espace-etudiant/orientation/documents/Exercice-connaissance-de-soi.pdf">Exercice de connaissance de soi</a> (Université Laval).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         EXERCICE 4 : LE PROMPT CONSCIENT
+         ======================================================= -->
+    <section class="page" id="exercice-prompt" aria-labelledby="titre-prompt" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> Le prompt conscient</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Exercice 4 sur 7</p>
+              <p class="critere-exercice">Sens et projet de vie (C7.2)</p>
+            </div>
+            <h1 id="titre-prompt">Le prompt conscient</h1>
+            <p class="chapeau">Un esprit pressé écrit des prompts pressés, et l'IA lui renvoie du pressé. Choisis un prompt « pilote automatique », fais une pause, puis réécris-le en disant ce que tu veux vraiment.</p>
+
+            <div class="choix-colonne" id="choix-prompts"></div>
+
+            <div class="etape" id="zone-reecriture" hidden>
+              <p class="prompt-reflexe" id="prompt-reflexe"></p>
+              <div class="champ">
+                <label for="prompt-conscient">Ta version consciente</label>
+                <textarea id="prompt-conscient" rows="5" placeholder="Je suis en L2 informatique et je veux…"></textarea>
+              </div>
+              <p class="note">La grille s'allume quand le site repère des mots-clés. C'est approximatif : relis-toi avec elle.</p>
+              <ul class="grille-prompt" id="grille-prompt"></ul>
+              <div class="actions">
+                <button type="button" class="bouton" id="bouton-valider-prompt">Valider mon prompt</button>
+              </div>
+              <p class="retour" id="retour-prompt" hidden></p>
+            </div>
+
+            <div class="resultat" id="resultat-prompt" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-prompt">
+            <h2 id="savoir-prompt">À savoir</h2>
+            <p class="a-savoir-titre">Le rituel avant de prompter</p>
+            <ol class="rituel rituel-petit">
+              <li><strong>Je remarque</strong> mon état.</li>
+              <li><strong>Je me recentre</strong> une minute.</li>
+              <li><strong>Je pose mon intention</strong> : qu'est-ce que je veux vraiment ?</li>
+              <li><strong>Je guide l'IA</strong> avec un prompt précis.</li>
+            </ol>
+            <a class="lien-suite" href="#conscience-techniques">Lire : reprendre la main</a>
+            <p class="a-savoir-source">Source : le cours « La Conscience et l'IA » (N. Conruyt, N. Payet).</p>
+            <p><strong>Pourquoi le C7.2 ?</strong> Avant d'écrire un prompt, il faut savoir ce qu'on veut vraiment, et ce qu'on refuse de laisser faire à l'IA. C'est la même question que pour un projet de vie : où je veux aller, et qu'est-ce que je garde pour moi.</p>
+            <p class="a-savoir-source">Exercice inspiré du web, reformulé par l'équipe : <a href="https://openclassrooms.com/fr/courses/8204091-integrez-l-ia-generative-dans-votre-quotidien">Intégrez l'IA générative dans votre quotidien</a> (OpenClassrooms).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         EXERCICE 5 : QUI EST CONSCIENT ?
+         ======================================================= -->
+    <section class="page" id="exercice-conscient" aria-labelledby="titre-conscient" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> Qui est conscient ?</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Exercice 5 sur 7</p>
+              <p class="critere-exercice">Discernement intuitif (C7.3), pour toi</p>
+            </div>
+            <h1 id="titre-conscient">Qui est conscient ?</h1>
+            <p class="chapeau">Une pierre, un chien, ChatGPT… Pour chacun, place le curseur là où tu le sens. Pas besoin de réfléchir longtemps : tu verras ensuite ce qu'en disent les chercheurs. C'est pour toi : ça ne compte pas dans ta Boussole.</p>
+
+            <div class="curseurs" id="curseurs-conscient"></div>
+            <div class="actions">
+              <button type="button" class="bouton" id="bouton-valider-conscient">Voir les réponses</button>
+            </div>
+
+            <div class="resultat" id="resultat-conscient" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-conscient">
+            <h2 id="savoir-conscient">À savoir</h2>
+            <p class="a-savoir-titre">Parler n'est pas ressentir</p>
+            <p>En 2012, des neuroscientifiques ont signé la Déclaration de Cambridge : les mammifères, les oiseaux et d'autres animaux comme la pieuvre ont tout ce qu'il faut pour être conscients.</p>
+            <p>Pour l'IA, le philosophe John Searle a imaginé la « chambre chinoise » : on peut donner les bonnes réponses sans rien comprendre.</p>
+            <a class="lien-suite" href="#conscience-ia">Lire : et l'IA, est-elle consciente ?</a>
+            <p class="a-savoir-source">Pour aller plus loin : Thomas Nagel, « Quel effet cela fait-il d'être une chauve-souris ? » (1974) ; Peter Godfrey-Smith, <cite>Le Prince des profondeurs</cite> (2018).</p>
+            <p class="a-savoir-source">Source web : <a href="https://fcmconference.org/img/CambridgeDeclarationOnConsciousness.pdf">la Déclaration de Cambridge sur la conscience</a> (2012, en anglais).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         EXERCICE 6 : VRAI OU INVENTÉ ?
+         ======================================================= -->
+    <section class="page" id="exercice-invente" aria-labelledby="titre-invente" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> Vrai ou inventé ?</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Exercice 6 sur 7</p>
+              <p class="critere-exercice">Discernement intuitif (C7.3)</p>
+            </div>
+            <h1 id="titre-invente">Vrai ou inventé ?</h1>
+            <p class="chapeau">Tu prépares un exposé et tu poses une question à une IA. Elle répond vite, avec assurance. Certaines phrases sont vraies, d'autres sont inventées. À toi de les repérer.</p>
+
+            <div class="chat" aria-label="Conversation avec une IA">
+              <div class="bulle bulle-moi">
+                <p class="bulle-auteur">Toi</p>
+                <p>Qui a dit « Science sans conscience n'est que ruine de l'âme » ? Et est-ce que les animaux et les IA sont conscients ?</p>
+              </div>
+              <div class="bulle bulle-ia">
+                <p class="bulle-auteur">L'IA</p>
+                <p id="reponse-ia"></p>
+              </div>
+            </div>
+
+            <p class="titre-colonne">Pour chaque phrase : vraie ou inventée ?</p>
+            <div class="tri" id="tri-invente"></div>
+            <p class="note">Indice : tout est dans la partie « Et l'IA, est-elle consciente ? » de la page La conscience.</p>
+            <div class="actions">
+              <button type="button" class="bouton" id="bouton-verifier-invente" disabled>Vérifier</button>
+            </div>
+
+            <div class="resultat" id="resultat-invente" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-invente">
+            <h2 id="savoir-invente">À savoir</h2>
+            <p class="a-savoir-titre">Plausible ne veut pas dire vrai</p>
+            <p>Une IA comme ChatGPT ne vérifie rien : elle prédit la suite de texte la plus probable. Quand elle ne sait pas, elle peut inventer des dates, des chiffres ou des citations, avec le même ton sûr. On appelle ça une « hallucination ».</p>
+            <a class="lien-suite" href="#conscience-ia">Lire : et l'IA, est-elle consciente ?</a>
+            <p class="a-savoir-source">Exercice inspiré du web, reformulé par l'équipe : <a href="https://openclassrooms.com/fr/courses/8204091-integrez-l-ia-generative-dans-votre-quotidien/9201850-gardez-un-regard-critique-et-informe">Gardez un regard critique et informé</a> (OpenClassrooms).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         EXERCICE 7 : FAIT OU INTERPRÉTATION
+         ======================================================= -->
+    <section class="page" id="exercice-spirale" aria-labelledby="titre-spirale" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> Fait ou interprétation</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Exercice 7 sur 7</p>
+              <p class="critere-exercice">Discernement intuitif (C7.3)</p>
+            </div>
+            <h1 id="titre-spirale">Fait ou interprétation</h1>
+            <p class="chapeau">Tu lis un article : « Une IA a codé un site entier en 10 minutes. » Le même jour, ton TP de JavaScript te prend tout l'après-midi. Dans ta tête, ça s'emballe :</p>
+            <ol class="spirale">
+              <li>« Une IA code plus vite que moi. »</li>
+              <li>« Je suis nul en code. »</li>
+              <li>« L'IA va prendre tous les emplois de développeur. »</li>
+              <li>« Je ne trouverai jamais de travail. »</li>
+            </ol>
+
+            <div class="etape" id="etape-tri">
+              <h2 class="titre-petit">1. Trie chaque phrase</h2>
+              <p>Un fait, c'est ce qui est écrit ou vérifiable. Une interprétation, c'est ce que ta tête ajoute.</p>
+              <div class="tri" id="tri-spirale"></div>
+              <div class="actions">
+                <button type="button" class="bouton" id="bouton-verifier-tri" disabled>Vérifier</button>
+              </div>
+              <p class="retour" id="retour-tri" hidden></p>
+            </div>
+
+            <div class="etape" id="etape-bob" hidden>
+              <h2 class="titre-petit">2. Donne un nom à ta voix intérieure</h2>
+              <p>Ta petite voix répète : « Je ne trouverai jamais de travail, l'IA fera tout mieux que moi. » Ferme les yeux deux secondes, écoute-la, puis donne-lui un prénom.</p>
+              <div class="champ">
+                <label for="nom-voix">Le prénom de ta voix intérieure</label>
+                <input type="text" id="nom-voix" maxlength="20" placeholder="Bob, Gertrude, Kevin…" autocomplete="off">
+              </div>
+              <div class="actions">
+                <button type="button" class="bouton bouton-secondaire" id="bouton-transformer">Transformer la phrase</button>
+              </div>
+              <p class="phrase-transformee" id="phrase-transformee" hidden></p>
+              <div id="accord-voix" hidden>
+                <p class="question" id="question-accord"></p>
+                <div class="choix-ligne" id="choix-accord"></div>
+              </div>
+              <p class="retour" id="retour-bob" hidden></p>
+            </div>
+
+            <div class="resultat" id="resultat-spirale" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-spirale">
+            <h2 id="savoir-spirale">À savoir</h2>
+            <p class="a-savoir-titre">Le mode alarme</p>
+            <p>Sous stress, les circuits d'alarme du cerveau court-circuitent la réflexion : une simple nouvelle sur l'IA devient un scénario catastrophe. Trier les faits et les interprétations calme ce mode alarme.</p>
+            <p>Donner un nom à sa voix intérieure crée de la distance : on observe la pensée au lieu de la croire. C'est la défusion cognitive.</p>
+            <a class="lien-suite" href="#conscience-techniques">Lire : trois techniques pour reprendre la main</a>
+            <p class="a-savoir-source">Source : le cours « La Conscience et l'IA » (N. Conruyt, N. Payet).</p>
+            <p class="a-savoir-source">Exercice inspiré du web, reformulé par l'équipe : <a href="https://clemi.fr/sites/default/files/clemi/Dossier%20P%C3%A9dagogique/PagesPDF/SPME2025_p9-10_O%C3%B9%20est%20l%E2%80%99info%20face%20au%20commentaire%20et%20%C3%A0%20l%E2%80%99opinion.pdf">Où est l'info face au commentaire et à l'opinion ?</a> (CLEMI).</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         PAGE : MA BOUSSOLE 7C
+         ======================================================= -->
+    <section class="page" id="boussole" aria-labelledby="titre-boussole" hidden>
+      <div class="page-dedans">
+        <header class="page-tete">
+          <h1 id="titre-boussole">Ma Boussole 7C</h1>
+          <p class="chapeau">Bienvenue sur ta Boussole. Sept compétences que l'IA ne remplacera pas, sept directions à explorer. Aucun chemin n'est meilleur qu'un autre. C'est ton parcours, à ton rythme.</p>
+        </header>
+
+        <div class="encadre" id="boussole-vide" hidden>
+          <p>Ta branche Conscience est vide pour l'instant. Fais un premier exercice pour la remplir.</p>
+          <div class="actions">
+            <a class="bouton" href="#exercices">Aller aux exercices</a>
+          </div>
+        </div>
+
+        <div class="boussole-grille">
+          <figure class="boussole-figure">
+            <div class="boussole-cadre" id="boussole-cadre">
+              <svg class="radar" id="boussole-svg" viewBox="0 0 500 410" role="img" aria-labelledby="boussole-titre boussole-desc">
+                <title id="boussole-titre">Ta Boussole 7C</title>
+                <desc id="boussole-desc"></desc>
+              </svg>
+              <div class="infobulle" id="infobulle" hidden></div>
+            </div>
+            <figcaption class="legende" id="legende-boussole"></figcaption>
+          </figure>
+
+          <div class="branche-detail">
+            <h2 class="titre-petit">Ta branche Conscience</h2>
+            <p class="note-branche" id="note-branche"></p>
+            <p class="niveau-jour" id="niveau-jour"></p>
+            <p class="niveau-description" id="niveau-description"></p>
+            <p class="note" id="base-calcul"></p>
+            <ul class="criteres" id="liste-criteres"></ul>
+          </div>
+        </div>
+
+        <section class="bloc" aria-labelledby="titre-ressenti">
+          <h2 class="titre-petit" id="titre-ressenti">Ton ressenti et tes réponses</h2>
+          <p>Clique sur la marche où tu te places aujourd'hui sur le chemin de la Conscience. La marche dorée montre où te placent tes réponses.</p>
+          <div class="marches" id="marches"></div>
+          <p id="phrase-ressenti"></p>
+          <p id="phrase-reponses"></p>
+          <p class="retour" id="phrase-ecart"></p>
+
+          <h3>Et maintenant, qui pilote ton cerveau ?</h3>
+          <div class="choix-trois" id="choix-fin"></div>
+          <p id="phrase-pilote"></p>
+        </section>
+
+        <section class="bloc" aria-labelledby="titre-branches">
+          <h2 class="titre-petit" id="titre-branches">Tes 7 branches</h2>
+          <ul class="sept-branches" id="sept-branches"></ul>
+        </section>
+
+        <section class="bloc" aria-labelledby="titre-export">
+          <h2 class="titre-petit" id="titre-export">Envoyer à LIANA</h2>
+          <p>Seuls tes scores partent dans le fichier. Tes textes (prompt, justifications, valeurs) restent dans ce navigateur.</p>
+          <label class="case" for="case-export">
+            <input type="checkbox" id="case-export">
+            <span>J'accepte de transmettre ces résultats à LIANA.</span>
+          </label>
+          <div class="actions">
+            <button type="button" class="bouton" id="bouton-telecharger" disabled>Télécharger le fichier JSON</button>
+            <button type="button" class="bouton bouton-secondaire" id="bouton-copier" disabled>Copier le JSON</button>
+          </div>
+          <p class="note" id="retour-export" role="status"></p>
+          <details class="apercu-json">
+            <summary>Voir le contenu du fichier</summary>
+            <pre id="apercu-json"></pre>
+          </details>
+        </section>
+
+        <section class="bloc" aria-label="Recommencer ou effacer">
+          <div class="actions">
+            <button type="button" class="bouton bouton-secondaire" id="bouton-refaire">Refaire le parcours</button>
+            <button type="button" class="bouton bouton-discret" id="bouton-effacer">Effacer toutes mes données</button>
+          </div>
+          <div class="confirmation" id="confirmation-effacer" hidden>
+            <p>Tout sera supprimé de ce navigateur : tes exercices, tes textes et ton historique.</p>
+            <div class="actions">
+              <button type="button" class="bouton bouton-alerte" id="bouton-confirmer-effacer">Oui, tout effacer</button>
+              <button type="button" class="bouton bouton-secondaire" id="bouton-annuler-effacer">Annuler</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================================================
+       LE PIED DE PAGE (présent sur toutes les pages)
+       ========================================================= -->
+  <footer class="pied">
+    <div class="pied-dedans">
+      <div class="pied-colonne">
+        <p class="pied-marque">Conscience &amp; IA</p>
+        <p>Le module Conscience de la Boussole 7C, pour la plateforme LIANA.</p>
+        <p>Projet de SAé « Explore ta singularité », L2 Informatique, Université de La Réunion.</p>
+      </div>
+      <nav class="pied-colonne" aria-label="Plan du site">
+        <p class="pied-titre">Le site</p>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#conscience">La conscience</a></li>
+          <li><a href="#les-7c">Les 7C</a></li>
+          <li><a href="#exercices">Exercices</a></li>
+          <li><a href="#boussole">Ma Boussole</a></li>
+        </ul>
+      </nav>
+      <div class="pied-colonne">
+        <p class="pied-titre">Sources</p>
+        <p>Cours « La Conscience et l'IA : maîtriser son esprit » (programme Bien à l'université) et document « Ma Boussole 7C » de LIANA.</p>
+        <p>Tes réponses restent dans ce navigateur. Rien n'est envoyé sur internet.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Message discret (« Tu viens d'activer Conscience. ») : pas de badge, pas de bravo -->
+  <div class="message-discret" id="message-discret" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
