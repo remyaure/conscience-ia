@@ -2559,9 +2559,12 @@ legend {
 
 /* ---------- 11. Pied de page et message discret ---------- */
 
+/* Le bas de page reste clair, mais se détache bien du contenu :
+   un fond gris-bleu un peu plus soutenu et un trait doré en haut. */
 .pied {
-  border-top: 1px solid var(--trait);
-  background: var(--voile);
+  margin-top: var(--espace-4);
+  border-top: 3px solid var(--or);
+  background: #E6EBF3;
   font-size: var(--taille-petite);
 }
 
