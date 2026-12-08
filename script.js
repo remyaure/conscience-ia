@@ -21,11 +21,12 @@
     10. Échauffement 3 : les 4 niveaux
     11. Exercice 1 : dilemmes avec l'IA
     12. Exercice 2 : l'IA et la morale (QCM)
-    13. Exercice 3 : je confie ou je garde ?
-    14. Exercice 4 : le prompt conscient
-    15. Exercice 5 : qui est conscient ? (auto-évaluation)
-    16. Exercice 6 : vrai ou inventé ?
-    17. Exercice 7 : fait ou interprétation
+    12 bis. Exercice 3 : une phrase, une valeur
+    13. Exercice 4 : je confie ou je garde ?
+    14. Exercice 5 : le prompt conscient
+    15. Exercice 6 : qui est conscient ? (auto-évaluation)
+    16. Exercice 7 : vrai ou inventé ?
+    17. Exercice 8 : fait ou interprétation
     18. Les calculs : critères, branche, niveau
     19. La page « Ma Boussole » : radar, détail, ressenti
     20. L'export vers LIANA (fichier JSON)
@@ -127,7 +128,7 @@ const CRITERES = [
   }
 ];
 
-// Les 7 exercices, dans l'ordre du parcours.
+// Les 8 exercices, dans l'ordre du parcours.
 // "critere" dit quel critère l'exercice nourrit.
 // La page de l'exercice a pour id "exercice-" suivi de son id (exemple : exercice-niveaux).
 const EXERCICES = [
@@ -141,9 +142,16 @@ const EXERCICES = [
   {
     id: "qcm",
     titre: "L'IA et la morale",
-    resume: "Six questions sur la responsabilité. Après chaque réponse, tu dis si tu es sûr de toi.",
+    resume: "Cinq questions sur la responsabilité. Après chaque réponse, tu dis si tu es sûr de toi.",
     critere: "C7.1",
     duree: "3 min"
+  },
+  {
+    id: "phrases-valeurs",
+    titre: "Une phrase, une valeur",
+    resume: "Douze phrases, dix valeurs : à toi de les relier. Deux phrases sont des pièges. Puis une question sur un choix de parcours.",
+    critere: "C7.2",
+    duree: "4 min"
   },
   {
     id: "valeurs",
@@ -400,10 +408,10 @@ const DESCRIPTEURS = {
     "Tu décides juste, et tu sais quand tu es sûr de toi : ton jugement est fiable."
   ],
   "C7.2": [
-    "Tu demandes à l'IA sans dire ce que tu veux : c'est elle qui décide pour toi.",
-    "Tu dis en partie ce que tu veux, mais l'IA garde la main.",
-    "Ton intention est claire : qui tu es, ce que tu veux, pour qui.",
-    "Tu poses aussi tes limites : ce que l'IA ne doit pas faire à ta place."
+    "Tu as du mal à dire ce qui compte pour toi, et tu laisses l'IA décider à ta place.",
+    "Tu reconnais certaines valeurs, mais tu ne t'en sers pas encore pour choisir ou pour demander à l'IA.",
+    "Tu sais nommer ce qui compte pour toi, et ton intention est claire quand tu demandes quelque chose à l'IA.",
+    "Tes valeurs guident tes choix : tu sais ce que tu veux, et ce que l'IA ne doit pas faire à ta place."
   ],
   "C7.3": [
     "Tu prends pour vrai ce que dit une IA, ou ta voix intérieure.",
@@ -529,12 +537,7 @@ const QUESTIONS_MORALE = [
     bonne: 3,
     explication: "La première réponse s'appuie sur une règle, la deuxième sur ce que font les autres. Seule la dernière s'appuie sur un principe : l'honnêteté. Quand aucune règle ne dit quoi faire, c'est le principe qui tranche."
   },
-  {
-    question: "Tu hésites entre deux parcours. Une IA te fait un tableau comparatif détaillé. Quelle attitude est la plus consciente ?",
-    choix: ["Prendre l'option la mieux notée par l'IA, tout de suite", "Prendre quelques jours pour confronter le tableau à ce que tu ressens et à tes valeurs, puis décider", "Demander à l'IA de choisir à ta place", "Laisser la question de côté et ne plus y penser"],
-    bonne: 1,
-    explication: "Le tableau t'aide à y voir clair, mais il ne sait pas ce qui compte pour toi. Choisir tout de suite ou laisser l'IA choisir, c'est fuir l'hésitation. Ne plus y penser, c'est fuir tout court. Rester un peu dans le doute pour bien décider, c'est ça, être conscient."
-  },
+
   {
     question: "Quatre marches : données, informations, connaissances, sagesse. Laquelle reste hors de portée de l'IA ?",
     choix: ["La sagesse : agir selon des valeurs", "Les informations", "Les connaissances"],
@@ -549,10 +552,90 @@ const QUESTIONS_MORALE = [
   }
 ];
 
-// Exercice 3 : la liste des valeurs proposées
+// Exercice 3 : une phrase, une valeur.
+// Les dix valeurs d'orientation.ch. Le site les propose dans un menu, avec « Aucune valeur ».
+// Source : questionnaire « Vos valeurs » (orientation.ch), reformulé par l'équipe (Clément).
+const VALEURS_ORIENTATION = ["Autonomie", "Variété", "Plaisir", "Réussite", "Influence", "Sécurité", "Discipline", "Tradition", "Solidarité", "Communauté"];
+const AUCUNE_VALEUR = "Aucune valeur";
+
+// "valeur" : la bonne réponse. Deux phrases sont des pièges ("Aucune valeur").
+const PHRASES_VALEURS = [
+  {
+    texte: "J'aime travailler librement et faire preuve de curiosité, de créativité, d'initiative ou d'originalité.",
+    valeur: "Autonomie",
+    explication: "Décider par toi-même, sans attendre qu'on te dise quoi faire : c'est l'autonomie."
+  },
+  {
+    texte: "Je veux m'engager pour la société entière : la justice, l'égalité, la protection des personnes et de l'environnement.",
+    valeur: "Communauté",
+    explication: "Ce qui compte ici, ce sont les grands enjeux collectifs : c'est la communauté."
+  },
+  {
+    texte: "Le travail est un élément central dans ma vie, il fait partie de mon identité.",
+    valeur: AUCUNE_VALEUR,
+    explication: "Piège : la phrase dit quelle place le travail prend dans ta vie, mais pas ce que tu y cherches."
+  },
+  {
+    texte: "Dans mon travail, je cherche des activités stimulantes, audacieuses, passionnantes, quitte à prendre des risques.",
+    valeur: "Variété",
+    explication: "Le goût du nouveau et des défis : c'est la variété."
+  },
+  {
+    texte: "Je veux un travail agréable au quotidien, avec des résultats rapides et des occasions de me faire plaisir et de m'amuser.",
+    valeur: "Plaisir",
+    explication: "Le bien-être de tous les jours passe en premier : c'est le plaisir."
+  },
+  {
+    texte: "Je cherche à réussir, à être reconnu(e) pour ce que j'ai accompli et pour mes compétences.",
+    valeur: "Réussite",
+    explication: "Se dépasser et montrer ce qu'on sait faire : c'est la réussite."
+  },
+  {
+    texte: "J'aime les métiers où l'on travaille avec un ordinateur.",
+    valeur: AUCUNE_VALEUR,
+    explication: "Piège : c'est un goût pour un outil, pas une valeur. On peut aimer l'ordinateur pour des raisons très différentes."
+  },
+  {
+    texte: "Je cherche à avoir de l'autorité et de l'influence, avec un revenu et un statut professionnel élevés.",
+    valeur: "Influence",
+    explication: "Peser sur les décisions et occuper une place importante : c'est l'influence."
+  },
+  {
+    texte: "Je cherche de la stabilité et de la sécurité, un avenir sans trop de surprises.",
+    valeur: "Sécurité",
+    explication: "Un cadre prévisible, sur lequel on peut construire : c'est la sécurité."
+  },
+  {
+    texte: "Je trouve important de respecter les règles. J'aime l'ordre, les choses bien organisées et bien structurées.",
+    valeur: "Discipline",
+    explication: "La rigueur et le respect des obligations : c'est la discipline."
+  },
+  {
+    texte: "Je tiens à suivre les coutumes établies, à honorer et respecter les traditions.",
+    valeur: "Tradition",
+    explication: "Ce qui a été transmis au fil du temps sert de repère : c'est la tradition."
+  },
+  {
+    texte: "Je cherche à rendre service aux autres, à être digne de leur confiance et à bien les comprendre.",
+    valeur: "Solidarité",
+    explication: "La loyauté et l'attention aux proches : c'est la solidarité."
+  }
+];
+
+// Exercice 3, deuxième partie : une question sur un choix de parcours
+// (elle était dans le QCM ; elle parle de projet de vie, donc du C7.2).
+const QUESTION_PARCOURS =
+  {
+    question: "Tu hésites entre deux parcours. Une IA te fait un tableau comparatif détaillé. Quelle attitude est la plus consciente ?",
+    choix: ["Prendre l'option la mieux notée par l'IA, tout de suite", "Prendre quelques jours pour confronter le tableau à ce que tu ressens et à tes valeurs, puis décider", "Demander à l'IA de choisir à ta place", "Laisser la question de côté et ne plus y penser"],
+    bonne: 1,
+    explication: "Le tableau t'aide à y voir clair, mais il ne sait pas ce qui compte pour toi. Choisir tout de suite ou laisser l'IA choisir, c'est fuir l'hésitation. Ne plus y penser, c'est fuir tout court. Rester un peu dans le doute pour bien décider, c'est ça, être conscient."
+  };
+
+// Exercice 4 : la liste des valeurs proposées
 const VALEURS = ["Honnêteté", "Respect", "Liberté", "Curiosité", "Justice", "Famille", "Solidarité", "Créativité", "Courage", "Le vivant", "Apprendre", "Sérénité"];
 
-// Exercice 3 : les tâches à confier à l'IA, ou à garder pour soi
+// Exercice 4 : les tâches à confier à l'IA, ou à garder pour soi
 const TACHES_IA = [
   "Corriger mes fautes d'orthographe",
   "Écrire un message d'excuse à un ami",
@@ -579,6 +662,11 @@ function pointsMaximum(idExercice) {
   }
   if (idExercice === "qcm") {
     return QUESTIONS_MORALE.length * 2;     // bonne réponse + confiance juste
+  }
+  if (idExercice === "phrases-valeurs") {
+    // 0,5 point par phrase bien reliée, puis la question du parcours :
+    // 1 point pour la bonne réponse, 1 point quand la confiance est juste
+    return PHRASES_VALEURS.length * 0.5 + 2;
   }
   if (idExercice === "valeurs") {
     return 0;                               // pas de points : tout est personnel, rien n'est vérifiable
@@ -713,6 +801,11 @@ function el(id) {
 // Écrit une note avec une virgule à la française : 3.75 donne "3,8"
 function formaterNote(note) {
   return note.toFixed(1).replace(".", ",");
+}
+
+// Écrit un nombre avec une virgule, sans zéro inutile : 6.5 donne "6,5", 7 donne "7"
+function texteNombre(nombre) {
+  return String(nombre).replace(".", ",");
 }
 
 // Arrondit à un chiffre après la virgule : 3.75 donne 3.8
@@ -1011,6 +1104,9 @@ function preparerExercice(id) {
   }
   if (id === "qcm") {
     preparerQcm();
+  }
+  if (id === "phrases-valeurs") {
+    preparerPhrasesValeurs();
   }
   if (id === "invente") {
     preparerInvente();
@@ -1439,10 +1535,14 @@ function afficherDescripteurs() {
     // Les exercices notés de ce critère et le total de points
     let possibles = 0;
     const noms = [];
+    let pas = 1;   // on compte de 1 en 1, ou de 0,5 en 0,5 si un exercice donne des demi-points
     for (let e = 0; e < EXERCICES.length; e++) {
       if (EXERCICES[e].critere === critere.code && pointsMaximum(EXERCICES[e].id) > 0) {
         possibles = possibles + pointsMaximum(EXERCICES[e].id);
         noms.push(EXERCICES[e].titre);
+        if (EXERCICES[e].id === "phrases-valeurs") {
+          pas = 0.5;
+        }
       }
     }
 
@@ -1455,17 +1555,18 @@ function afficherDescripteurs() {
 
     const liste = document.createElement("ul");
     for (let n = 0; n < CHEMIN.length; n++) {
-      const mini = Math.ceil(CHEMIN[n].seuil * possibles / 5);
+      // On arrondit au pas supérieur : avec un pas de 0,5, 6,2 devient 6,5
+      const mini = Math.ceil(CHEMIN[n].seuil * possibles / 5 / pas) * pas;
       let maxi = possibles;
       if (n < CHEMIN.length - 1) {
-        maxi = Math.ceil(CHEMIN[n + 1].seuil * possibles / 5) - 1;
+        maxi = Math.ceil(CHEMIN[n + 1].seuil * possibles / 5 / pas) * pas - pas;
       }
       const ligne = document.createElement("li");
       const nom = document.createElement("strong");
       // « 3 points » si le niveau ne tient qu'en une valeur, sinon « de 0 à 7 points »
-      let plage = mini + " à " + maxi + " points";
+      let plage = texteNombre(mini) + " à " + texteNombre(maxi) + " points";
       if (mini === maxi) {
-        plage = mini + " points";
+        plage = texteNombre(mini) + " points";
       }
       nom.textContent = CHEMIN[n].nom + " (" + plage + ") : ";
       ligne.appendChild(nom);
@@ -2189,7 +2290,179 @@ function terminerQcm() {
 
 
 /* -------------------------------------------------------------
-   13. EXERCICE 3 : JE CONFIE OU JE GARDE ?
+   12 bis. EXERCICE 3 : UNE PHRASE, UNE VALEUR
+   Partie 1 : pour chaque phrase, on choisit une valeur dans un menu
+   (ou « Aucune valeur » pour les pièges). 0,5 point par bonne réponse.
+   Partie 2 : une question sur un choix de parcours, avec la confiance,
+   comme dans le QCM. 1 point pour la réponse, 1 point pour la confiance.
+   ------------------------------------------------------------- */
+
+let pointsValeurs = 0;        // les points de la partie 1
+let reponseParcours = -1;     // la réponse cliquée dans la partie 2 (-1 = aucune)
+
+function preparerPhrasesValeurs() {
+  pointsValeurs = 0;
+  reponseParcours = -1;
+  const liste = el("liste-phrases-valeurs");
+  liste.innerHTML = "";
+
+  for (let i = 0; i < PHRASES_VALEURS.length; i++) {
+    const ligne = document.createElement("div");
+    ligne.className = "ligne-tri ligne-valeur";
+
+    const etiquette = document.createElement("label");
+    etiquette.htmlFor = "menu-valeur-" + i;
+    etiquette.textContent = PHRASES_VALEURS[i].texte;
+    ligne.appendChild(etiquette);
+
+    // Le menu : « Choisis… », les dix valeurs, puis « Aucune valeur »
+    const menu = document.createElement("select");
+    menu.id = "menu-valeur-" + i;
+    menu.className = "menu-valeur";
+    const vide = document.createElement("option");
+    vide.value = "";
+    vide.textContent = "Choisis…";
+    menu.appendChild(vide);
+    for (let v = 0; v < VALEURS_ORIENTATION.length; v++) {
+      const option = document.createElement("option");
+      option.value = VALEURS_ORIENTATION[v];
+      option.textContent = VALEURS_ORIENTATION[v];
+      menu.appendChild(option);
+    }
+    const aucune = document.createElement("option");
+    aucune.value = AUCUNE_VALEUR;
+    aucune.textContent = AUCUNE_VALEUR;
+    menu.appendChild(aucune);
+
+    menu.addEventListener("change", verifierMenusRemplis);
+    ligne.appendChild(menu);
+    liste.appendChild(ligne);
+  }
+
+  el("bouton-verifier-valeurs").disabled = true;
+  el("bouton-verifier-valeurs").hidden = false;
+  el("partie-parcours").hidden = true;
+  el("resultat-phrases-valeurs").hidden = true;
+}
+
+// Le bouton « Vérifier » s'active quand chaque phrase a une réponse
+function verifierMenusRemplis() {
+  let toutRempli = true;
+  for (let i = 0; i < PHRASES_VALEURS.length; i++) {
+    if (el("menu-valeur-" + i).value === "") {
+      toutRempli = false;
+    }
+  }
+  el("bouton-verifier-valeurs").disabled = !toutRempli;
+}
+
+function verifierPhrasesValeurs() {
+  let bonnes = 0;
+  const lignes = el("liste-phrases-valeurs").querySelectorAll(".ligne-valeur");
+  for (let i = 0; i < PHRASES_VALEURS.length; i++) {
+    const phrase = PHRASES_VALEURS[i];
+    const menu = el("menu-valeur-" + i);
+    menu.disabled = true;
+    let verdict = "";
+    if (menu.value === phrase.valeur) {
+      bonnes = bonnes + 1;
+      lignes[i].classList.add("juste");
+      verdict = "✓ " + phrase.explication;
+    } else {
+      lignes[i].classList.add("faux");
+      verdict = "Réponse : " + phrase.valeur + ". " + phrase.explication;
+    }
+    lignes[i].appendChild(creerParagraphe(verdict, "ligne-tri-verdict"));
+  }
+  pointsValeurs = bonnes * 0.5;
+
+  el("bouton-verifier-valeurs").hidden = true;
+  el("bilan-valeurs").textContent = "Tu as relié " + bonnes + " phrases sur " + PHRASES_VALEURS.length + " à la bonne réponse.";
+  afficherQuestionParcours();
+  el("partie-parcours").hidden = false;
+  el("partie-parcours").scrollIntoView({ block: "start" });
+}
+
+// Partie 2 : même principe que le QCM (réponse, puis confiance, puis correction)
+function afficherQuestionParcours() {
+  el("question-parcours").textContent = QUESTION_PARCOURS.question;
+  const conteneur = el("choix-parcours");
+  conteneur.innerHTML = "";
+  for (let i = 0; i < QUESTION_PARCOURS.choix.length; i++) {
+    const bouton = creerOption(QUESTION_PARCOURS.choix[i], "");
+    bouton.classList.add("option-simple");
+    bouton.dataset.index = String(i);
+    bouton.addEventListener("click", function () {
+      reponseParcours = i;
+      marquerChoix(conteneur, bouton);
+      el("bloc-confiance-parcours").hidden = false;
+    });
+    conteneur.appendChild(bouton);
+  }
+
+  const conteneurConfiance = el("choix-confiance-parcours");
+  conteneurConfiance.innerHTML = "";
+  const confiances = [
+    { id: "sur", nom: "Oui, je suis sûr" },
+    { id: "pas-sur", nom: "Pas vraiment" }
+  ];
+  for (let i = 0; i < confiances.length; i++) {
+    const bouton = creerOption(confiances[i].nom, "");
+    bouton.classList.add("option-simple");
+    bouton.addEventListener("click", function () {
+      marquerChoix(conteneurConfiance, bouton);
+      corrigerParcours(confiances[i].id);
+    });
+    conteneurConfiance.appendChild(bouton);
+  }
+  el("bloc-confiance-parcours").hidden = true;
+  el("retour-parcours").hidden = true;
+}
+
+function corrigerParcours(confianceChoisie) {
+  const juste = (reponseParcours === QUESTION_PARCOURS.bonne);
+  let pointsParcours = 0;
+  if (juste) {
+    pointsParcours = pointsParcours + 1;
+  }
+  if ((confianceChoisie === "sur" && juste) || (confianceChoisie === "pas-sur" && !juste)) {
+    pointsParcours = pointsParcours + 1;
+  }
+
+  bloquerBoutons(el("choix-confiance-parcours"));
+  const boutons = el("choix-parcours").querySelectorAll("button");
+  for (let i = 0; i < boutons.length; i++) {
+    boutons[i].disabled = true;
+    if (Number(boutons[i].dataset.index) === QUESTION_PARCOURS.bonne) {
+      boutons[i].classList.add("juste");
+    }
+    if (Number(boutons[i].dataset.index) === reponseParcours && !juste) {
+      boutons[i].classList.add("faux");
+    }
+  }
+  const retour = el("retour-parcours");
+  if (juste) {
+    retour.textContent = "Juste. " + QUESTION_PARCOURS.explication;
+  } else {
+    retour.textContent = "Pas tout à fait. " + QUESTION_PARCOURS.explication;
+  }
+  retour.hidden = false;
+
+  const total = pointsValeurs + pointsParcours;
+  enregistrerExercice("phrases-valeurs", total);
+
+  const resultat = el("resultat-phrases-valeurs");
+  resultat.innerHTML = "";
+  resultat.appendChild(creerParagraphe("Tu as " + texteNombre(total) + " points sur " + texteNombre(pointsMaximum("phrases-valeurs")) + ".", "resultat-titre"));
+  resultat.appendChild(creerParagraphe("Mettre un mot sur ce qui compte pour toi, c'est le premier pas pour choisir par toi-même. Une IA peut t'aider à comparer des options, mais elle ne sait pas ce qui a de la valeur pour toi.", ""));
+  resultat.appendChild(creerParagraphe("Comment les points sont comptés : 0,5 point par phrase bien reliée, puis 1 point pour la bonne réponse à la question du parcours et 1 point quand ta confiance était juste.", "note"));
+  ajouterBoutonsFin(resultat, "phrases-valeurs");
+  montrerResultat(resultat);
+}
+
+
+/* -------------------------------------------------------------
+   13. EXERCICE 4 : JE CONFIE OU JE GARDE ?
    Choisir 3 valeurs, puis trier des tâches : je les confie à
    l'IA, ou je les garde pour moi ? Inspiré des questions du soir
    de la formation 7C.
@@ -2334,7 +2607,7 @@ function validerValeurs() {
 
 
 /* -------------------------------------------------------------
-   14. EXERCICE 4 : LE PROMPT CONSCIENT
+   14. EXERCICE 5 : LE PROMPT CONSCIENT
    La grille s'allume en direct quand on écrit : pour chaque
    critère, on cherche ses mots-clés dans le texte.
    ------------------------------------------------------------- */
@@ -2452,7 +2725,7 @@ function validerPrompt() {
 
 
 /* -------------------------------------------------------------
-   15. EXERCICE 5 : QUI EST CONSCIENT ?
+   15. EXERCICE 6 : QUI EST CONSCIENT ?
    Un curseur par élément, de « pas conscient » à « conscient ».
    ------------------------------------------------------------- */
 
@@ -2538,7 +2811,7 @@ function validerConscient() {
 
 
 /* -------------------------------------------------------------
-   16. EXERCICE 6 : VRAI OU INVENTÉ ?
+   16. EXERCICE 7 : VRAI OU INVENTÉ ?
    Une IA répond avec assurance. Pour chaque phrase, on dit si
    elle est vraie ou inventée (une « hallucination »).
    ------------------------------------------------------------- */
@@ -2609,7 +2882,7 @@ function verifierInvente() {
 
 
 /* -------------------------------------------------------------
-   17. EXERCICE 7 : FAIT OU INTERPRÉTATION
+   17. EXERCICE 8 : FAIT OU INTERPRÉTATION
    Étape 1 : trier 6 phrases. Étape 2 : nommer sa voix intérieure.
    ------------------------------------------------------------- */
 
@@ -3440,6 +3713,7 @@ function initialiserBoutons() {
   el("bouton-suivant-niveaux").addEventListener("click", situationSuivante);
   el("bouton-verifier-tri").addEventListener("click", verifierTri);
   el("bouton-suivant-qcm").addEventListener("click", questionSuivante);
+  el("bouton-verifier-valeurs").addEventListener("click", verifierPhrasesValeurs);
   el("bouton-verifier-invente").addEventListener("click", verifierInvente);
   el("bouton-verifier-carte").addEventListener("click", verifierCarte);
   el("bouton-transformer").addEventListener("click", transformerPhrase);

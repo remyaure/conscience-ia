@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;1,300&display=swap">
 
   <!-- « ?v=2 » : à augmenter à chaque grosse modif, pour que le navigateur recharge le style et le script au lieu de garder l'ancienne version -->
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -94,7 +94,7 @@
             <li class="etape">
               <span class="etape-numero">2</span>
               <h3>T'entraîner</h3>
-              <p>Pour bien démarrer : le vocabulaire, les grandes idées et les 4 niveaux de la conscience. Puis sept exercices courts sur la conscience face à l'IA. Une vingtaine de minutes en tout.</p>
+              <p>Pour bien démarrer : le vocabulaire, les grandes idées et les 4 niveaux de la conscience. Puis huit exercices courts sur la conscience face à l'IA. Une vingtaine de minutes en tout.</p>
               <p class="etape-liens"><a href="#exercices">Les exercices</a></p>
             </li>
             <li class="etape">
@@ -523,7 +523,7 @@
       <div class="page-dedans">
         <header class="page-tete">
           <h1 id="titre-exercices">Les exercices</h1>
-          <p class="chapeau">Trois exercices pour démarrer, puis sept pour t'évaluer. Compte une vingtaine de minutes en tout.</p>
+          <p class="chapeau">Trois exercices pour démarrer, puis huit pour t'évaluer. Compte une vingtaine de minutes en tout.</p>
         </header>
 
         <!-- Règle LIANA : consentement explicite, résultats visibles par la personne seule, aucun classement -->
@@ -580,7 +580,7 @@
         </div>
 
         <div class="encadre encadre-or" id="bloc-fin-exercices" hidden>
-          <p class="texte-large">Tu as fait les sept exercices. Ta branche Conscience est prête.</p>
+          <p class="texte-large">Tu as fait tous les exercices. Ta branche Conscience est prête.</p>
           <div class="actions">
             <a class="bouton" href="#boussole">Voir ma Boussole</a>
           </div>
@@ -719,7 +719,7 @@
         <div class="exercice-grille">
           <div class="exercice-principal">
             <div class="tete-exercice">
-              <p class="numero-exercice">Exercice 1 sur 7</p>
+              <p class="numero-exercice">Exercice 1 sur 8</p>
               <p class="critere-exercice critere-c71">Jugement éthique (C7.1)</p>
             </div>
             <h1 id="titre-dilemmes">Dilemmes avec l'IA</h1>
@@ -776,11 +776,11 @@
         <div class="exercice-grille">
           <div class="exercice-principal">
             <div class="tete-exercice">
-              <p class="numero-exercice">Exercice 2 sur 7</p>
+              <p class="numero-exercice">Exercice 2 sur 8</p>
               <p class="critere-exercice critere-c71">Jugement éthique (C7.1)</p>
             </div>
             <h1 id="titre-qcm">L'IA et la morale</h1>
-            <p class="chapeau">Six questions sur un même sujet : quand une IA est dans le coup, qui est responsable ? Après chaque réponse, dis franchement si tu es sûr de toi, avant de voir la correction. Ça compte aussi.</p>
+            <p class="chapeau">Cinq questions sur un même sujet : quand une IA est dans le coup, qui est responsable ? Après chaque réponse, dis franchement si tu es sûr de toi, avant de voir la correction. Ça compte aussi.</p>
 
             <div class="jeu" id="jeu-qcm">
               <p class="compteur" id="compteur-qcm"></p>
@@ -817,7 +817,78 @@
 
 
     <!-- =======================================================
-         EXERCICE 3 : JE CONFIE OU JE GARDE ? (ce que je confie à l'IA, ce que je garde)
+         EXERCICE 3 : UNE PHRASE, UNE VALEUR (C7.2, exercice de Clément)
+         ======================================================= -->
+    <section class="page" id="exercice-phrases-valeurs" aria-labelledby="titre-phrases-valeurs" hidden>
+      <div class="page-dedans">
+        <p class="fil-ariane"><a href="#exercices">Exercices</a> <span aria-hidden="true">/</span> Une phrase, une valeur</p>
+        <div class="exercice-grille">
+          <div class="exercice-principal">
+            <div class="tete-exercice">
+              <p class="numero-exercice">Exercice 3 sur 8</p>
+              <p class="critere-exercice critere-c72">Sens et projet de vie (C7.2)</p>
+            </div>
+            <h1 id="titre-phrases-valeurs">Une phrase, une valeur</h1>
+            <p class="chapeau">Chaque phrase dit ce qu'une personne cherche dans son travail. Relie-la à la valeur qu'elle exprime. Attention : deux phrases sont des pièges, elles ne correspondent à aucune valeur.</p>
+
+            <div class="tri" id="liste-phrases-valeurs"></div>
+            <p class="note">Les définitions des dix valeurs sont dans l'encadré « À savoir ».</p>
+            <div class="actions">
+              <button type="button" class="bouton" id="bouton-verifier-valeurs" disabled>Vérifier</button>
+            </div>
+
+            <div class="jeu" id="partie-parcours" hidden>
+              <p class="retour" id="bilan-valeurs"></p>
+              <p class="titre-colonne">Dernière question</p>
+              <p class="situation" id="question-parcours"></p>
+              <div class="etape-qcm">
+                <p class="titre-colonne">Ta réponse</p>
+                <div class="choix-colonne" id="choix-parcours"></div>
+              </div>
+              <div class="etape-qcm" id="bloc-confiance-parcours" hidden>
+                <p class="titre-colonne">Tu es sûr de ta réponse ?</p>
+                <div class="choix-grille" id="choix-confiance-parcours"></div>
+              </div>
+              <p class="retour" id="retour-parcours" hidden></p>
+            </div>
+
+            <div class="resultat" id="resultat-phrases-valeurs" hidden></div>
+          </div>
+
+          <aside class="a-savoir" aria-labelledby="savoir-phrases-valeurs">
+            <h2 id="savoir-phrases-valeurs">À savoir</h2>
+            <p class="a-savoir-titre">Une valeur, c'est ce que tu juges important et qui guide tes choix.</p>
+            <dl class="liste-valeurs">
+              <dt>Autonomie</dt>
+              <dd>Se diriger soi-même, prendre ses propres décisions et agir selon ses convictions, sans dépendre sans cesse des autres.</dd>
+              <dt>Variété</dt>
+              <dd>Chercher des expériences diverses et des situations nouvelles, aimer les défis qui sortent de l'ordinaire.</dd>
+              <dt>Plaisir</dt>
+              <dd>Donner de l'importance au bien-être, à l'agrément des activités de tous les jours et à son cadre de vie.</dd>
+              <dt>Réussite</dt>
+              <dd>Vouloir se dépasser, atteindre ses objectifs et montrer ses capacités à travers ce qu'on accomplit.</dd>
+              <dt>Influence</dt>
+              <dd>Chercher une position qui permet de peser sur les décisions et d'orienter l'action d'un groupe.</dd>
+              <dt>Sécurité</dt>
+              <dd>Avoir besoin d'un cadre prévisible et rassurant, où l'on peut construire son avenir sur la durée.</dd>
+              <dt>Discipline</dt>
+              <dd>Tenir à une conduite rigoureuse et méthodique, respecter ses obligations, être exigeant avec soi-même.</dd>
+              <dt>Tradition</dt>
+              <dd>Donner de l'importance à l'héritage culturel et aux usages transmis au fil du temps, qui servent de repères.</dd>
+              <dt>Solidarité</dt>
+              <dd>Tenir à des relations fondées sur la loyauté, la fidélité et l'attention aux besoins des autres.</dd>
+              <dt>Communauté</dt>
+              <dd>Se soucier des grands enjeux collectifs et vouloir participer à une société plus juste.</dd>
+            </dl>
+            <p class="a-savoir-source">Exercice inspiré du web, reformulé par l'équipe : <a href="https://www.orientation.ch/fr/questionnaires-carriere/vos-valeurs">Vos valeurs, 12 questions</a> (orientation.ch). Voir aussi <a href="https://carriere.orientation.ch/fileadmin/redaktion/PDF_experts/Q33-valeurs.pdf">la fiche sur les valeurs</a>.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =======================================================
+         EXERCICE 4 : JE CONFIE OU JE GARDE ? (ce que je confie à l'IA, ce que je garde)
          ======================================================= -->
     <section class="page" id="exercice-valeurs" aria-labelledby="titre-valeurs" hidden>
       <div class="page-dedans">
@@ -825,7 +896,7 @@
         <div class="exercice-grille">
           <div class="exercice-principal">
             <div class="tete-exercice">
-              <p class="numero-exercice">Exercice 3 sur 7</p>
+              <p class="numero-exercice">Exercice 4 sur 8</p>
               <p class="critere-exercice critere-c72">Sens et projet de vie (C7.2), pour toi</p>
             </div>
             <h1 id="titre-valeurs">Je confie ou je garde ?</h1>
@@ -897,7 +968,7 @@
         <div class="exercice-grille">
           <div class="exercice-principal">
             <div class="tete-exercice">
-              <p class="numero-exercice">Exercice 4 sur 7</p>
+              <p class="numero-exercice">Exercice 5 sur 8</p>
               <p class="critere-exercice critere-c72">Sens et projet de vie (C7.2)</p>
             </div>
             <h1 id="titre-prompt">Le prompt conscient</h1>
@@ -950,7 +1021,7 @@
         <div class="exercice-grille">
           <div class="exercice-principal">
             <div class="tete-exercice">
-              <p class="numero-exercice">Exercice 5 sur 7</p>
+              <p class="numero-exercice">Exercice 6 sur 8</p>
               <p class="critere-exercice critere-c73">Discernement intuitif (C7.3), pour toi</p>
             </div>
             <h1 id="titre-conscient">Qui est conscient ?</h1>
@@ -987,7 +1058,7 @@
         <div class="exercice-grille">
           <div class="exercice-principal">
             <div class="tete-exercice">
-              <p class="numero-exercice">Exercice 6 sur 7</p>
+              <p class="numero-exercice">Exercice 7 sur 8</p>
               <p class="critere-exercice critere-c73">Discernement intuitif (C7.3)</p>
             </div>
             <h1 id="titre-invente">Vrai ou inventé ?</h1>
@@ -1035,7 +1106,7 @@
         <div class="exercice-grille">
           <div class="exercice-principal">
             <div class="tete-exercice">
-              <p class="numero-exercice">Exercice 7 sur 7</p>
+              <p class="numero-exercice">Exercice 8 sur 8</p>
               <p class="critere-exercice critere-c73">Discernement intuitif (C7.3)</p>
             </div>
             <h1 id="titre-spirale">Fait ou interprétation</h1>
@@ -1217,6 +1288,6 @@
   <!-- Message discret (« Tu viens d'activer Conscience. ») : pas de badge, pas de bravo -->
   <div class="message-discret" id="message-discret" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
