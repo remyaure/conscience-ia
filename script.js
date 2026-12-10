@@ -3670,6 +3670,101 @@ async function copierExport() {
   }
 }
 
+/* Reprendre ses résultats : on recharge un fichier exporté plus tôt.
+   Utile quand on change d'ordinateur ou qu'on a vidé son navigateur.
+   Le fichier ne contient que les scores : les textes écrits ne reviennent pas. */
+async function importerFichier() {
+  const champ = el("champ-import");
+  const retour = el("retour-import");
+  if (champ.files.length === 0) {
+    return;
+  }
+  try {
+    const texte = await champ.files[0].text();
+    retour.textContent = importerDonnees(texte);
+  } catch (erreur) {
+    retour.textContent = "Le fichier n'a pas pu être lu. Choisis le fichier boussole-conscience.json que tu avais téléchargé.";
+  }
+  champ.value = "";   // pour pouvoir choisir le même fichier une deuxième fois
+}
+
+// Renvoie la phrase à afficher (réussite ou erreur)
+function importerDonnees(texte) {
+  let donnees = null;
+  try {
+    donnees = JSON.parse(texte);
+  } catch (erreur) {
+    return "Ce fichier n'est pas un fichier JSON valide.";
+  }
+  if (donnees === null || typeof donnees.module !== "string" || donnees.module.indexOf("Conscience") === -1
+      || !donnees.conscience || !Array.isArray(donnees.conscience.exercices)) {
+    return "Ce fichier ne vient pas de ce site. Choisis le fichier boussole-conscience.json que tu avais téléchargé.";
+  }
+
+  let repris = 0;
+  let ignores = 0;
+  const exercicesRepris = {};
+  const liste = donnees.conscience.exercices;
+  for (let i = 0; i < liste.length; i++) {
+    const exercice = liste[i];
+    if (!exercice || exercice.fait !== true) {
+      continue;
+    }
+    const maxActuel = pointsMaximum(exercice.id);
+    let connu = false;
+    for (let e = 0; e < EXERCICES.length; e++) {
+      if (EXERCICES[e].id === exercice.id) {
+        connu = true;
+      }
+    }
+    // Un exercice qui n'existe plus, ou dont le barème a changé depuis l'export, n'est pas repris
+    if (!connu || exercice.max !== maxActuel || typeof exercice.score !== "number"
+        || exercice.score < 0 || exercice.score > maxActuel) {
+      ignores = ignores + 1;
+      continue;
+    }
+    exercicesRepris[exercice.id] = {
+      score: exercice.score,
+      max: maxActuel,
+      date: new Date().toISOString()
+    };
+    repris = repris + 1;
+  }
+
+  if (repris === 0) {
+    return "Aucun exercice n'a pu être repris depuis ce fichier.";
+  }
+
+  // Le niveau ressenti est écrit avec son nom (« Compagnon ») : on retrouve son identifiant
+  let ressenti = null;
+  for (let n = 0; n < CHEMIN.length; n++) {
+    if (CHEMIN[n].nom === donnees.conscience.autoPositionnement) {
+      ressenti = CHEMIN[n].id;
+    }
+  }
+
+  etat.exercices = exercicesRepris;
+  etat.autoPositionnement = ressenti;
+  etat.sessionEnregistree = false;
+  enregistrerDansHistorique();
+  sauvegarder();
+  preparerBoussole();
+
+  let phrase = "C'est fait : " + repris + " exercice";
+  if (repris > 1) {
+    phrase = phrase + "s repris.";
+  } else {
+    phrase = phrase + " repris.";
+  }
+  if (ignores === 1) {
+    phrase = phrase + " Un exercice n'a pas pu l'être, car le site a changé depuis : refais-le.";
+  }
+  if (ignores > 1) {
+    phrase = phrase + " " + ignores + " exercices n'ont pas pu l'être, car le site a changé depuis : refais-les.";
+  }
+  return phrase + " Tes textes écrits ne sont pas dans le fichier : ils ne reviennent pas.";
+}
+
 function refaireParcours() {
   etat.exercices = {};
   etat.textes = {};
@@ -3725,6 +3820,7 @@ function initialiserBoutons() {
   el("case-export").addEventListener("change", changerConsentementExport);
   el("bouton-telecharger").addEventListener("click", telechargerExport);
   el("bouton-copier").addEventListener("click", copierExport);
+  el("champ-import").addEventListener("change", importerFichier);
   el("bouton-refaire").addEventListener("click", refaireParcours);
   el("bouton-effacer").addEventListener("click", demanderEffacement);
   el("bouton-confirmer-effacer").addEventListener("click", effacerTout);

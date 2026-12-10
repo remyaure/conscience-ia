@@ -3036,3 +3036,24 @@ legend {
   margin: 0.1rem 0 0;
   font-size: var(--taille-petite);
 }
+
+
+/* ---------- Reprendre ses résultats ----------
+   Le vrai champ « fichier » est caché ; c'est l'étiquette qui sert de bouton.
+   Il reste utilisable au clavier : le focus se voit sur l'étiquette. */
+.champ-fichier {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.bouton-fichier {
+  cursor: pointer;
+}
+
+.champ-fichier:focus-visible + .bouton-fichier {
+  outline: 3px solid var(--or);
+  outline-offset: 2px;
+}

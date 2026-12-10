@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;1,300&display=swap">
 
   <!-- « ?v=2 » : à augmenter à chaque grosse modif, pour que le navigateur recharge le style et le script au lieu de garder l'ancienne version -->
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -1238,6 +1238,16 @@
           </details>
         </section>
 
+        <section class="bloc" aria-labelledby="titre-import">
+          <h2 class="titre-petit" id="titre-import">Reprendre mes résultats</h2>
+          <p>Tu changes d'ordinateur, ou tu as vidé ton navigateur ? Choisis le fichier que tu avais téléchargé avec « Envoyer à LIANA » : tes scores reviennent. Ce qui est déjà ici sera remplacé.</p>
+          <div class="actions">
+            <input type="file" id="champ-import" class="champ-fichier" accept=".json,application/json">
+            <label class="bouton bouton-secondaire bouton-fichier" for="champ-import">Choisir mon fichier JSON</label>
+          </div>
+          <p class="note" id="retour-import" role="status"></p>
+        </section>
+
         <section class="bloc" aria-label="Recommencer ou effacer">
           <div class="actions">
             <button type="button" class="bouton bouton-secondaire" id="bouton-refaire">Refaire le parcours</button>
@@ -1288,6 +1298,6 @@
   <!-- Message discret (« Tu viens d'activer Conscience. ») : pas de badge, pas de bravo -->
   <div class="message-discret" id="message-discret" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
