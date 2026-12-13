@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;1,300&display=swap">
 
   <!-- « ?v=2 » : à augmenter à chaque grosse modif, pour que le navigateur recharge le style et le script au lieu de garder l'ancienne version -->
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -740,7 +740,7 @@
               </fieldset>
 
               <div class="champ" id="groupe-justification" hidden>
-                <label for="justification">En une phrase : pourquoi ? (facultatif, mais ça compte)</label>
+                <label for="justification">En une phrase : pourquoi ? <span class="facultatif">(obligatoire, 15 caractères minimum, pas noté)</span></label>
                 <textarea id="justification" rows="2"></textarea>
               </div>
 
@@ -979,7 +979,7 @@
             <div class="etape" id="zone-reecriture" hidden>
               <p class="prompt-reflexe" id="prompt-reflexe"></p>
               <div class="champ">
-                <label for="prompt-conscient">Ta version consciente</label>
+                <label for="prompt-conscient">Ta version consciente <span class="facultatif">(30 caractères minimum)</span></label>
                 <textarea id="prompt-conscient" rows="5" placeholder="Je suis en L2 informatique et je veux…"></textarea>
               </div>
               <p class="note">La grille s'allume quand le site repère des mots-clés. C'est approximatif : relis-toi avec elle.</p>
@@ -1132,7 +1132,7 @@
               <h2 class="titre-petit">2. Donne un nom à ta voix intérieure</h2>
               <p>Ta petite voix répète : « Je ne trouverai jamais de travail, l'IA fera tout mieux que moi. » Ferme les yeux deux secondes, écoute-la, puis donne-lui un prénom.</p>
               <div class="champ">
-                <label for="nom-voix">Le prénom de ta voix intérieure</label>
+                <label for="nom-voix">Le prénom de ta voix intérieure <span class="facultatif">(facultatif)</span></label>
                 <input type="text" id="nom-voix" maxlength="20" placeholder="Bob, Gertrude, Kevin…" autocomplete="off">
               </div>
               <div class="actions">
@@ -1298,6 +1298,6 @@
   <!-- Message discret (« Tu viens d'activer Conscience. ») : pas de badge, pas de bravo -->
   <div class="message-discret" id="message-discret" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

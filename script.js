@@ -2084,7 +2084,7 @@ function validerDilemme() {
   // L'explication est obligatoire, mais elle ne rapporte pas de point :
   // le site ne peut pas juger si elle est sincère.
   if (justification.length < 15) {
-    retour.textContent = "Explique ton choix en une phrase avant de continuer.";
+    retour.textContent = "Explique ton choix en une phrase (15 caractères minimum) avant de continuer. Elle ne compte pas dans ta note.";
     retour.hidden = false;
     el("justification").focus();
     return;
@@ -2699,7 +2699,7 @@ function validerPrompt() {
   const texte = el("prompt-conscient").value.trim();
   const retour = el("retour-prompt");
   if (texte.length < 30) {
-    retour.textContent = "Écris un peu plus : au moins une phrase complète.";
+    retour.textContent = "Écris un peu plus : au moins une phrase complète (30 caractères minimum).";
     retour.hidden = false;
     el("prompt-conscient").focus();
     return;
